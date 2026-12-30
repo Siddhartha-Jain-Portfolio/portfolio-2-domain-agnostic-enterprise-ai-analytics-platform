@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portfolio-2-enterprise-ai/schemas/Project3_Analytical_Execution_Blueprint_Instance.schema.json",
+  "title": "Project 3 Analytical Execution Blueprint Instance",
+  "description": "Canonical Draft 2020-12 JSON Schema for Project 3 Analytical Execution Blueprint Instances (governs P3 Specification 2.1).",
+  "x-blueprint-version": "2.1",
+  "x-schema-version": "1.0",
+  "type": "object",
+  "required": [
+    "blueprint_identity_and_state",
+    "requirement",
+    "objectives",
+    "data_foundation",
+    "workflows",
+    "traceability",
+    "validation",
+    "handoff"
+  ],
+  "properties": {
+    "blueprint_identity_and_state": {
+      "type": "object",
+      "required": [
+        "blueprint_id",
+        "project_id",
+        "major_question_id",
+        "version",
+        "status",
+        "scope"
+      ],
+      "additionalProperties": true
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "requirement_id",
+        "requirement_text",
+        "source_reference",
+        "traceability"
+      ],
+      "additionalProperties": true
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "objective_id",
+          "objective_text",
+          "requirement_reference",
+          "source_reference"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kpi_id",
+          "kpi_name",
+          "kpi_definition",
+          "source_reference"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_id",
+          "metric_name",
+          "metric_definition",
+          "source_reference"
+        ]
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension_id",
+          "dimension_name",
+          "dimension_definition",
+          "source_reference"
+        ]
+      }
+    },
+    "analytical_grains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "grain_id",
+          "source_reference"
+        ]
+      }
+    },
+    "aggregations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "aggregation_id",
+          "source_reference"
+        ]
+      }
+    },
+    "groupings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "grouping_id",
+          "source_reference"
+        ]
+      }
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "filter_id",
+          "filter_definition",
+          "source_reference"
+        ]
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "comparison_id",
+          "source_reference"
+        ]
+      }
+    },
+    "sql_planning_strategy": {
+      "type": "object",
+      "required": [
+        "sql_planning_strategy_id",
+        "source_reference"
+      ]
+    },
+    "business_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "business_rule_id",
+          "rule_name",
+          "rule_definition",
+          "source_reference"
+        ]
+      }
+    },
+    "data_foundation": {
+      "type": "object",
+      "required": [
+        "data_foundation_id",
+        "source_reference"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dependency_id",
+          "dependency_type",
+          "source_object",
+          "target_object",
+          "dependency_description",
+          "source_reference"
+        ]
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "workflow_id",
+          "workflow_step_id",
+          "sequence",
+          "step_description",
+          "source_reference"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "decision_point",
+          "decision_condition",
+          "source_reference"
+        ]
+      }
+    },
+    "branch_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "branch_id",
+          "decision_reference",
+          "condition_result",
+          "outcome",
+          "source_reference"
+        ]
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "output_id",
+          "output_name",
+          "output_type",
+          "output_description",
+          "source_reference"
+        ]
+      }
+    },
+    "traceability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "traceability_id",
+          "blueprint_element_reference",
+          "source_layer",
+          "source_artifact",
+          "source_object",
+          "target_object",
+          "source_reference",
+          "relationship"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "limitation_id",
+          "affected_object",
+          "limitation_description",
+          "source_reference",
+          "status",
+          "controlled_treatment"
+        ]
+      }
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "validation_id",
+          "validation_area",
+          "validation_type",
+          "validation_target",
+          "expected_condition",
+          "validation_source"
+        ]
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "required": [
+        "handoff_id",
+        "source_artifact",
+        "target_project",
+        "handoff_status",
+        "receiving_stage",
+        "handoff_artifact",
+        "required_information",
+        "boundary_status",
+        "preserved_information",
+        "source_reference"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

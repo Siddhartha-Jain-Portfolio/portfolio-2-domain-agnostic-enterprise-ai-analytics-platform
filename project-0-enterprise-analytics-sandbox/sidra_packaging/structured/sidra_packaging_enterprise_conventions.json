@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "sidra_packaging",
+  "domain_name": "Sidra Packaging Industries",
+  "owner_approval_status": "APPROVED_BASELINE_V1",
+  "conventions": [
+    {
+      "convention_id": "CONV-CUR-01",
+      "name": "Reporting Currency",
+      "value": "INR",
+      "owner_approval_status": "APPROVED",
+      "description": "All monetary values across orders, invoices, payments, procurement, expenses, and financing events are recorded in Indian Rupees (INR)."
+    },
+    {
+      "convention_id": "CONV-TZ-01",
+      "name": "Operational Timezone",
+      "value": "Asia/Kolkata",
+      "owner_approval_status": "APPROVED",
+      "description": "All operational dates follow IST (UTC+05:30)."
+    },
+    {
+      "convention_id": "CONV-PER-01",
+      "name": "Observation Period and Partial Final Year",
+      "value": "2022-01-01 to 2026-06-30 (2026 H1 is 6 months)",
+      "owner_approval_status": "APPROVED",
+      "description": "Never compare raw 2026 H1 totals directly against full-year 2022-2025 totals. Use H1 2025 same-period comparisons, ratios, or clearly labelled annualised run-rates."
+    },
+    {
+      "convention_id": "CONV-MOD-01",
+      "name": "Sheet-Plant Conversion Model",
+      "value": "CONVERSION_ONLY_MTO",
+      "owner_approval_status": "APPROVED",
+      "description": "Purchases pre-manufactured corrugated board sheets and converts them into boxes primarily against customer orders (Make-to-Order). Not a paper mill or corrugation plant."
+    },
+    {
+      "convention_id": "CONV-CAP-01",
+      "name": "Practical Production Capacity Ceiling",
+      "value": "100 MT/month finished-product output (1 shift, ~25 working days/month)",
+      "owner_approval_status": "APPROVED",
+      "description": "Measured in finished-product MT using products.unit_weight_kg; acts as a hard ceiling, never a forced production target."
+    },
+    {
+      "convention_id": "CONV-REV-01",
+      "name": "Revenue Recognition Basis",
+      "value": "DISPATCH_LEVEL_INVOICING",
+      "owner_approval_status": "APPROVED",
+      "description": "Box-sales revenue is recognised solely on dispatch_records.billed_amount upon dispatch. Equity, loans, advances, and SCRAP_RECOVERY are excluded from box-sales revenue."
+    },
+    {
+      "convention_id": "CONV-SCRAP-01",
+      "name": "Scrap Recovery Accounting",
+      "value": "COST_REDUCTION_CREDIT_TAGGED_SCRAP_RECOVERY",
+      "owner_approval_status": "APPROVED",
+      "description": "Baled trim scrap sold to paper mills is recorded as a negative credit entry tagged SCRAP_RECOVERY in expenses and excluded from box-sales revenue."
+    },
+    {
+      "convention_id": "CONV-ENV-01",
+      "name": "Recycled Fibre & Certification Boundary",
+      "value": "SUPPLIER_DECLARED_NO_FSC_COC",
+      "owner_approval_status": "APPROVED",
+      "description": "Recycled-fibre percentage is supplier-declared with evidence_doc_ref. Sidra Packaging does not claim FSC Chain-of-Custody certification."
+    },
+    {
+      "convention_id": "CONV-PAY-01",
+      "name": "Supplier & Expense Settlement Scope",
+      "value": "SINGLE_SETTLEMENT_V1",
+      "owner_approval_status": "APPROVED",
+      "description": "Procurement records and expenses use a single nullable paid_date in v1; partial supplier/expense instalments are out of scope."
+    },
+    {
+      "convention_id": "CONV-CF-01",
+      "name": "Direct Cash-Flow Reconciliation",
+      "value": "Closing Cash = Opening Cash + OCF + ICF + FCF",
+      "owner_approval_status": "APPROVED",
+      "description": "All cash events are sourced from dated rows across customer_payments, procurement_records, expenses, and capital_and_financing_events. FIFO advance application is non-cash."
+    }
+  ]
+}

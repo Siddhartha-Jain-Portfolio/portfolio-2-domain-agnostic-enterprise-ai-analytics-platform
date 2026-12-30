@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "nova_retail",
+  "domain_name": "Nova Retail",
+  "physical_schema_authority": "Live BigQuery INFORMATION_SCHEMA (portfolio-2-enterprise-ai.nova_retail)",
+  "owner_approval_status": "APPROVED_FROM_EXISTING_SOURCES",
+  "generated_from": [
+    {
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "version": "6.0"
+    },
+    {
+      "source_doc": "Nova_Retail_Data_Dictionary.md",
+      "version": "9.2"
+    },
+    {
+      "source_doc": "Nova_Retail_Metadata_Catalog.md",
+      "version": "1.3"
+    }
+  ],
+  "bigquery_constraint_note": "In BigQuery, declared PRIMARY KEY and FOREIGN KEY constraints are NOT ENFORCED metadata declarations. Logical business constraints and composite uniqueness are not declared as CHECK/UNIQUE DDL constraints and are not database-enforced.",
+  "tables": {
+    "stores": {
+      "entity_class": "Master",
+      "grain": "One record per store or selling channel",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "store_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "channel_type": [
+          "Physical POS",
+          "E-Commerce"
+        ],
+        "region": [
+          "North",
+          "South",
+          "East",
+          "West"
+        ],
+        "status": [
+          "ACTIVE",
+          "INACTIVE",
+          "CLOSED"
+        ]
+      },
+      "notes": "Live BigQuery rows currently contain status = 'ACTIVE' only; INACTIVE and CLOSED remain valid permitted business statuses.",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.1 stores",
+      "description": "Physical stores and the e-commerce channel, including city, region, and operating status.",
+      "key_columns": {
+        "store_id": "Unique store or selling channel identifier.",
+        "store_name": "Official name of the store or selling channel.",
+        "channel_type": "Selling channel: Physical POS or E-Commerce.",
+        "region": "Operating region: North, South, East, or West.",
+        "status": "Operational status (ACTIVE, INACTIVE, CLOSED); live rows currently contain ACTIVE only.",
+        "opened_date": "Date the store opened or digital channel went live."
+      },
+      "aggregatable_fields": [
+        "store_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "status (INACTIVE and CLOSED remain valid even though live rows currently contain ACTIVE only)"
+      ],
+      "business_category": "Locations & Channels",
+      "business_purpose": "Lists every physical store and the online shopping channel. Helps you compare performance across regions, cities, and how customers choose to shop.",
+      "business_caveats": []
+    },
+    "products": {
+      "entity_class": "Master",
+      "grain": "One record per product SKU",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "product_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "category": [
+          "Electronics",
+          "Apparel",
+          "Home Goods"
+        ],
+        "is_active": [
+          true,
+          false
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "unit_cost > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "unit_price >= 1.00",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "0 <= tax_rate <= 1",
+          "enforced_by_db": false
+        }
+      ],
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.2 products",
+      "description": "Product SKU catalogue with category, pricing, standard cost, tax rate, and vendor link.",
+      "key_columns": {
+        "product_id": "Unique product SKU identifier.",
+        "product_name": "Commercial product name.",
+        "category": "Top-level category: Electronics, Apparel, or Home Goods.",
+        "sub_category": "More specific product grouping inside category.",
+        "unit_cost": "Standard acquisition cost per unit (INR).",
+        "unit_price": "Standard selling price per unit (INR).",
+        "tax_rate": "Decimal tax rate applied to the product (0 to 1).",
+        "vendor_id": "Primary vendor supplying this product.",
+        "is_active": "Whether the product is currently active."
+      },
+      "aggregatable_fields": [
+        "product_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "unit_cost, unit_price, tax_rate (per-unit rates; do not sum across rows — weight by quantity if aggregating)"
+      ],
+      "business_category": "Product Catalogue",
+      "business_purpose": "Describes every item Nova Retail sells, grouped into Electronics, Apparel, and Home Goods. Helps understand pricing, product mix, and supplier sourcing.",
+      "business_caveats": []
+    },
+    "customers": {
+      "entity_class": "Master",
+      "grain": "One record per registered customer account",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "customer_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "loyalty_tier": [
+          "BRONZE",
+          "SILVER",
+          "GOLD",
+          "PLATINUM"
+        ],
+        "customer_segment": [
+          "RETAIL"
+        ],
+        "region": [
+          "North",
+          "South",
+          "East",
+          "West"
+        ]
+      },
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.3 customers",
+      "description": "Registered retail customer accounts with loyalty tier, region, and signup timestamp.",
+      "key_columns": {
+        "customer_id": "Unique registered customer identifier.",
+        "loyalty_tier": "Behavior-based tier: BRONZE (0–7), SILVER (8–14), GOLD (15–21), PLATINUM (22+ completed orders).",
+        "customer_segment": "Customer segment classification (RETAIL).",
+        "region": "Registered customer region: North, South, East, or West.",
+        "signup_date": "Customer account registration timestamp (UTC stored; report in IST)."
+      },
+      "aggregatable_fields": [
+        "customer_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "signup_date (stored as UTC TIMESTAMP; business reporting uses IST Asia/Kolkata)"
+      ],
+      "business_category": "Customers",
+      "business_purpose": "Gives an overview of Nova Retail's customer base. Helps understand who the customers are, where they live, and how they are grouped under the loyalty programme.",
+      "business_caveats": []
+    },
+    "vendors": {
+      "entity_class": "Master",
+      "grain": "One record per vendor",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "vendor_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "contract_status": [
+          "ACTIVE"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "lead_time_days >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "0.00 <= reliability_score <= 1.00",
+          "enforced_by_db": false
+        }
+      ],
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.4 vendors",
+      "description": "Product suppliers with primary category, standard lead time, reliability score, and contract status.",
+      "key_columns": {
+        "vendor_id": "Unique vendor identifier.",
+        "vendor_name": "Supplier or vendor name.",
+        "primary_category": "Main product category supplied.",
+        "lead_time_days": "Standard vendor lead time in calendar days.",
+        "reliability_score": "Normalized vendor reliability score (0.00 to 1.00).",
+        "contract_status": "Current contractual status (ACTIVE)."
+      },
+      "aggregatable_fields": [
+        "vendor_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "lead_time_days, reliability_score (vendor-level averages/scores; do not sum across vendors)"
+      ],
+      "business_category": "Suppliers",
+      "business_purpose": "Tracks the suppliers providing products to Nova Retail, including their typical delivery times and reliability. Helps assess supply-chain dependability.",
+      "business_caveats": []
+    },
+    "orders": {
+      "entity_class": "Transaction",
+      "grain": "One record per customer order",
+      "is_snapshot": false,
+      "partition_expression": "DATE(order_timestamp)",
+      "clustering_fields": [
+        "store_id",
+        "customer_id"
+      ],
+      "primary_key": {
+        "column": "order_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "order_status": [
+          "PENDING",
+          "PROCESSING",
+          "DISPATCHED",
+          "FULFILLED",
+          "CANCELLED"
+        ],
+        "payment_status": [
+          "APPROVED",
+          "DECLINED",
+          "REFUNDED"
+        ],
+        "payment_method": [
+          "Credit Card",
+          "Debit Card",
+          "UPI",
+          "Net Banking",
+          "Cash"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "gross_amount >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "tax_amount >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "net_amount >= 0",
+          "enforced_by_db": false
+        }
+      ],
+      "notes": "Net Banking has 0 live rows while remaining a permitted business payment method. order_timestamp is stored in UTC; IST reporting uses DATE(order_timestamp, 'Asia/Kolkata').",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.5 orders",
+      "description": "Customer order headers with status, payment details, and order-level financial totals after approved returns.",
+      "key_columns": {
+        "order_id": "Unique customer order identifier.",
+        "customer_id": "Customer who placed the order.",
+        "store_id": "Store or e-commerce channel for the order.",
+        "order_timestamp": "When the order was placed (stored in UTC; IST reporting uses Asia/Kolkata).",
+        "order_status": "Lifecycle status: PENDING, PROCESSING, DISPATCHED, FULFILLED, CANCELLED.",
+        "payment_status": "Payment outcome: APPROVED, DECLINED, REFUNDED.",
+        "payment_method": "Credit Card, Debit Card, UPI, Net Banking (0 live rows), or Cash.",
+        "gross_amount": "Recognized gross order value after approved-return exclusions (0 if payment declined; INR).",
+        "tax_amount": "Recognized tax amount after approved-return exclusions (0 if declined; INR).",
+        "net_amount": "Final customer amount (line net sales + tax) after approved-return exclusions (0 if declined; INR)."
+      },
+      "aggregatable_fields": [
+        "order_id (COUNT DISTINCT)",
+        "gross_amount (SUM)",
+        "tax_amount (SUM)",
+        "net_amount (SUM)"
+      ],
+      "special_treatment_fields": [
+        "order_timestamp (UTC TIMESTAMP; convert to Asia/Kolkata for IST dates)",
+        "Unqualified 'Total Sales / Revenue' default measure remains UNRESOLVED between orders.gross_amount, orders.net_amount, and order_items.line_net_total — confirm basis before reporting",
+        "payment_method = 'Net Banking' is valid but has 0 live rows"
+      ],
+      "business_category": "Sales & Orders",
+      "business_purpose": "Captures every customer purchase at the order level, showing how much was sold, how orders were paid for, and whether they were completed or cancelled.",
+      "business_caveats": [
+        "Revenue can be measured in more than one way (order value before/after returns or tax-inclusive total) — always confirm which basis fits your question."
+      ]
+    },
+    "order_items": {
+      "entity_class": "Transaction",
+      "grain": "One record per product line within an order",
+      "is_snapshot": false,
+      "clustering_fields": [
+        "order_id",
+        "product_id"
+      ],
+      "primary_key": {
+        "column": "order_item_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "logical_constraints": [
+        {
+          "rule": "1 <= quantity <= 50",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "unit_price >= 1.00",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "discount_amount >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "line_net_total >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "line_net_total = (quantity * unit_price) - discount_amount",
+          "enforced_by_db": false
+        }
+      ],
+      "notes": "line_net_total is retained as original order-line history even when an approved return reduces order-level totals.",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.6 order_items",
+      "description": "Product-level order lines containing quantity, unit price, discount, and historical net line value.",
+      "key_columns": {
+        "order_item_id": "Unique order-line identifier.",
+        "order_id": "Parent order containing this line.",
+        "product_id": "Product SKU sold on this line.",
+        "quantity": "Units purchased on the line (1 to 50).",
+        "unit_price": "Transaction selling price per unit (INR).",
+        "discount_amount": "Total discount applied to this order line (INR).",
+        "line_net_total": "Original line value = (quantity * unit_price) - discount_amount; retained even if returned later."
+      },
+      "aggregatable_fields": [
+        "quantity (SUM)",
+        "discount_amount (SUM)",
+        "line_net_total (SUM)"
+      ],
+      "special_treatment_fields": [
+        "line_net_total (preserves original pre-return line history; differs from orders.gross_amount/net_amount when approved returns exist)",
+        "unit_price (per-unit rate; do not sum directly)"
+      ],
+      "business_category": "Sales Details",
+      "business_purpose": "Breaks each customer order down into individual products, quantities, and discounts. Helps reveal which specific items and categories drive demand.",
+      "business_caveats": [
+        "Line-level amounts preserve original sales history even when an item is later returned."
+      ]
+    },
+    "returns": {
+      "entity_class": "Transaction",
+      "grain": "One record per returned product item/ticket",
+      "is_snapshot": false,
+      "partition_expression": "return_date",
+      "primary_key": {
+        "column": "return_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "return_reason": [
+          "DEFECTIVE_ITEM",
+          "WRONG_SIZE",
+          "NOT_AS_DESCRIBED",
+          "CUSTOMER_REMORSE"
+        ],
+        "return_condition": [
+          "RESTOCKABLE",
+          "DAMAGED",
+          "DISCARD"
+        ],
+        "return_status": [
+          "APPROVED",
+          "REJECTED",
+          "PENDING"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "refund_amount >= 0",
+          "enforced_by_db": false
+        }
+      ],
+      "notes": "No returned_quantity column exists; return rate (KPI-CUST-01) is a record-based rate only. return_date is a pure DATE column.",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.7 returns",
+      "description": "Customer return tickets with reason, condition, decision status, and refund amount.",
+      "key_columns": {
+        "return_id": "Unique return ticket identifier.",
+        "order_id": "Original order linked to the return.",
+        "order_item_id": "Specific order line being returned.",
+        "product_id": "Product returned.",
+        "return_date": "Pure DATE when return was requested (no timezone conversion needed).",
+        "return_reason": "DEFECTIVE_ITEM, WRONG_SIZE, NOT_AS_DESCRIBED, or CUSTOMER_REMORSE.",
+        "return_condition": "RESTOCKABLE, DAMAGED, or DISCARD.",
+        "return_status": "APPROVED, REJECTED, or PENDING.",
+        "refund_amount": "Authorized refund (line net + tax for APPROVED; 0 for REJECTED/PENDING; INR)."
+      },
+      "aggregatable_fields": [
+        "return_id (COUNT DISTINCT)",
+        "refund_amount (SUM)"
+      ],
+      "special_treatment_fields": [
+        "No returned_quantity column exists; return rate is record-based only",
+        "return_date is a pure DATE column"
+      ],
+      "business_category": "Returns & Refunds",
+      "business_purpose": "Records customer return requests, the reasons behind them, product condition, and refunds issued. Helps spot quality issues and return patterns.",
+      "business_caveats": [
+        "Return rates are tracked by return tickets rather than returned unit counts."
+      ]
+    },
+    "inventory": {
+      "entity_class": "Current Operational Position",
+      "grain": "One current inventory position per store-product combination",
+      "is_snapshot": true,
+      "clustering_fields": [
+        "store_id",
+        "product_id"
+      ],
+      "primary_key": {
+        "column": "inventory_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "logical_uniqueness": [
+        {
+          "columns": [
+            "store_id",
+            "product_id"
+          ],
+          "enforced_by_db": false
+        }
+      ],
+      "logical_constraints": [
+        {
+          "rule": "available_stock >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "reserved_stock >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "reorder_point > 0",
+          "enforced_by_db": false
+        }
+      ],
+      "notes": "Current-position snapshot only (as of 2026-06-30), NOT a historical inventory movement ledger.",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "2.6 Current Operational Position & 3.8 inventory",
+      "description": "Current stock snapshot per store and product as of 2026-06-30 (not a historical movement ledger).",
+      "key_columns": {
+        "inventory_id": "Unique store-product inventory position ID.",
+        "store_id": "Store holding the stock.",
+        "product_id": "Product SKU tracked.",
+        "available_stock": "Units currently available for sale.",
+        "reserved_stock": "Units reserved for customer orders.",
+        "reorder_point": "Threshold at or below which replenishment should be reviewed.",
+        "last_restock_date": "Latest date a QC-passed receipt became sellable (after 2-day buffer)."
+      },
+      "aggregatable_fields": [
+        "available_stock (SUM across stores/products at snapshot)",
+        "reserved_stock (SUM at snapshot)"
+      ],
+      "special_treatment_fields": [
+        "Current-position snapshot only (as of 2026-06-30); cannot reconstruct historical stock balances",
+        "Logical uniqueness on (store_id, product_id) is not DB-enforced"
+      ],
+      "business_category": "Current Stock",
+      "business_purpose": "Shows what stock is currently on hand, reserved, or ready for reordering at each store. Helps identify low-stock items and availability gaps.",
+      "business_caveats": [
+        "Shows current stock as of 30 June 2026 only — past historical stock levels cannot be reconstructed from this table."
+      ]
+    },
+    "purchase_orders": {
+      "entity_class": "Transaction",
+      "grain": "One record per supplier purchase order",
+      "is_snapshot": false,
+      "partition_expression": "DATE(po_date)",
+      "clustering_fields": [
+        "vendor_id",
+        "product_id"
+      ],
+      "primary_key": {
+        "column": "po_id",
+        "declared_in_db": true,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "qc_status": [
+          "PASS",
+          "FAIL",
+          "PENDING"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "order_quantity > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "actual_delivery_date >= po_date (when actual_delivery_date IS NOT NULL)",
+          "enforced_by_db": false
+        }
+      ],
+      "notes": "actual_delivery_date is nullable (NULL when delivery has not occurred). Stored in UTC; IST reporting uses DATE(actual_delivery_date, 'Asia/Kolkata').",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "3.9 purchase_orders",
+      "description": "Inbound supplier purchase orders with ordered quantity, expected vs. actual delivery dates, and QC status.",
+      "key_columns": {
+        "po_id": "Unique purchase order identifier.",
+        "vendor_id": "Vendor receiving the purchase order.",
+        "product_id": "Product SKU procured.",
+        "order_quantity": "Units ordered from the vendor.",
+        "po_date": "UTC timestamp when PO was issued.",
+        "expected_delivery_date": "Expected delivery date based on vendor lead time.",
+        "actual_delivery_date": "Actual UTC delivery timestamp (NULL if not yet delivered).",
+        "qc_status": "Quality control outcome: PASS, FAIL, or PENDING."
+      },
+      "aggregatable_fields": [
+        "po_id (COUNT DISTINCT)",
+        "order_quantity (SUM)"
+      ],
+      "special_treatment_fields": [
+        "actual_delivery_date is nullable (NULL means not yet delivered)",
+        "po_date and actual_delivery_date are UTC TIMESTAMPs; IST reporting uses Asia/Kolkata"
+      ],
+      "business_category": "Purchasing",
+      "business_purpose": "Tracks stock replenishment orders placed with suppliers, expected versus actual delivery dates, and quality checks on arrival.",
+      "business_caveats": []
+    },
+    "ground_truth_metrics": {
+      "entity_class": "Validation / Benchmark Reference",
+      "grain": "One benchmark metric record per KPI, measurement grain, entity, and period",
+      "is_snapshot": false,
+      "primary_key": null,
+      "notes": "Outside the 9-table operational core. All 8 columns nullable; no PK, FK, partitioning, clustering, or audit timestamps.",
+      "source_doc": "Nova_Retail_Database_Schema.md",
+      "section_title": "7. Schema Boundary & Validation Reference (ground_truth_metrics)",
+      "description": "Standalone 8-column KPI benchmark reference table kept outside the 9 operational tables.",
+      "key_columns": {
+        "kpi_id": "Approved KPI identifier.",
+        "kpi_name": "Approved KPI display name.",
+        "measurement_grain": "Reporting grain for the benchmark record.",
+        "measurement_period_start": "Benchmark period start date.",
+        "measurement_period_end": "Benchmark period end date.",
+        "benchmark_value": "Pre-calculated benchmark figure.",
+        "unit": "Unit of measure (CURRENCY = INR, PERCENT, etc.)."
+      },
+      "aggregatable_fields": [],
+      "special_treatment_fields": [
+        "Reference/validation table only — do NOT join into operational sales queries or SUM(benchmark_value) across mixed units/grains"
+      ],
+      "business_category": "Benchmark Reference",
+      "business_purpose": "Stores pre-approved reference KPI values used internally to check analytical accuracy. Kept separate from day-to-day retail operations.",
+      "business_caveats": [
+        "For reference checks only — not combined with daily sales transactions."
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "child_table": "products",
+      "foreign_key": "vendor_id",
+      "parent_table": "vendors",
+      "parent_pk": "vendor_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "orders",
+      "foreign_key": "customer_id",
+      "parent_table": "customers",
+      "parent_pk": "customer_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "orders",
+      "foreign_key": "store_id",
+      "parent_table": "stores",
+      "parent_pk": "store_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "order_items",
+      "foreign_key": "order_id",
+      "parent_table": "orders",
+      "parent_pk": "order_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "order_items",
+      "foreign_key": "product_id",
+      "parent_table": "products",
+      "parent_pk": "product_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "returns",
+      "foreign_key": "order_id",
+      "parent_table": "orders",
+      "parent_pk": "order_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "returns",
+      "foreign_key": "order_item_id",
+      "parent_table": "order_items",
+      "parent_pk": "order_item_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "returns",
+      "foreign_key": "product_id",
+      "parent_table": "products",
+      "parent_pk": "product_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "inventory",
+      "foreign_key": "store_id",
+      "parent_table": "stores",
+      "parent_pk": "store_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "inventory",
+      "foreign_key": "product_id",
+      "parent_table": "products",
+      "parent_pk": "product_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "purchase_orders",
+      "foreign_key": "vendor_id",
+      "parent_table": "vendors",
+      "parent_pk": "vendor_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "purchase_orders",
+      "foreign_key": "product_id",
+      "parent_table": "products",
+      "parent_pk": "product_id",
+      "cardinality": "N:1",
+      "delete_policy": "RESTRICT",
+      "declared_in_db": true,
+      "enforced_by_db": false
+    }
+  ],
+  "relationships_source_doc": "Nova_Retail_Metadata_Catalog.md",
+  "relationships_section_title": "4. Relational Join Matrix & 8. Referential Integrity Governance"
+}

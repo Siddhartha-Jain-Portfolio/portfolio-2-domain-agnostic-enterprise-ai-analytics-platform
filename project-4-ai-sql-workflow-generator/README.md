@@ -1,8 +1,7 @@
 # Project 4 — AI SQL Workflow Generator
 
-- **Purpose:** Generates, policy-checks, dry-runs, and audits read-only SQL workflows.
-- **Problem Addressed:** Prevents unsafe DDL/DML, unbounded query costs, and untraceable SQL execution.
-- **Main Responsibility:** Convert Project 3 analytical plans into controlled, audited SQL execution records.
-- **Expected Primary Output:** SQL Workflow Execution Blueprint and `StepRecord` audit outputs.
-- **Platform Connection:** Executes plans from Project 3 and supplies execution results and evidence to Project 5.
-- **Current Status:** Initial README placeholder. Approved deliverables will be added in a subsequent update.
+Generates, validates, dry-runs, and audits read-only BigQuery SQL (`SELECT`/`WITH` only) from approved Project 3 plans while enforcing the `100 MiB` per-query `maximum_bytes_billed` limit.
+
+## Runtime Specifications (`specs/`)
+- `Project_4_SQL_Workflow_Execution_Blueprint_Specification_v1.0.7.json`
+- `Project_4_System_Instruction_v1.2.md`

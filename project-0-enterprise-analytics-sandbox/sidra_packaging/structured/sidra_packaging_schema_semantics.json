@@ -1,0 +1,1017 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "sidra_packaging",
+  "domain_name": "Sidra Packaging Industries",
+  "dataset_id": "sidra_packaging",
+  "table_count": 19,
+  "tables": [
+    {
+      "table_name": "suppliers",
+      "grain": "1 row per supplier",
+      "primary_key": "supplier_id",
+      "description": "Corrugated board sheet and consumable suppliers with staggered onboarding dates.",
+      "allowed_enums": {
+        "supplier_category": [
+          "BOARD_SHEETS",
+          "ADHESIVE",
+          "INK",
+          "STITCHING_WIRE",
+          "PACKAGING_CONSUMABLES"
+        ],
+        "supplier_status": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
+      "key_columns": {
+        "supplier_id": "Unique supplier identifier (e.g., SUP-001).",
+        "supplier_name": "Registered supplier business name.",
+        "supplier_category": "Supplied material category.",
+        "registration_date": "Staggered onboarding date.",
+        "supplier_status": "ACTIVE or INACTIVE."
+      },
+      "aggregatable_fields": [
+        "supplier_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "Staggered onboarding dates; supplier cannot appear in procurement before registration_date"
+      ],
+      "business_category": "Suppliers",
+      "business_purpose": "Lists the corrugated sheet and consumable suppliers supporting production, including when each supplier joined. Helps understand sourcing breadth.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "raw_materials",
+      "grain": "1 row per material SKU",
+      "primary_key": "material_id",
+      "description": "Purchased corrugated board sheets, PVA/hot-melt adhesive, flexo ink, stitching wire, and strapping with recycled-fibre declarations.",
+      "allowed_enums": {
+        "material_category": [
+          "CORRUGATED_BOARD",
+          "ADHESIVE",
+          "INK",
+          "STITCHING_WIRE",
+          "STRAPPING"
+        ],
+        "unit_of_measure": [
+          "SHEETS",
+          "KG",
+          "LITRES",
+          "ROLLS"
+        ],
+        "material_status": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
+      "key_columns": {
+        "material_id": "Unique material SKU identifier (e.g., MAT-001).",
+        "material_name": "Material display name.",
+        "material_category": "CORRUGATED_BOARD, ADHESIVE, INK, STITCHING_WIRE, or STRAPPING.",
+        "unit_of_measure": "SHEETS, KG, LITRES, or ROLLS.",
+        "recycled_content_pct": "Supplier-declared recovered-fibre percentage (no FSC CoC certification claim).",
+        "evidence_doc_ref": "Supplier declaration/certificate reference."
+      },
+      "aggregatable_fields": [
+        "material_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "recycled_content_pct is supplier-declared only (no FSC Chain-of-Custody claim)",
+        "unit_of_measure varies by material; never sum quantities across mixed units"
+      ],
+      "business_category": "Raw Materials",
+      "business_purpose": "Covers the board sheets, adhesives, inks, wire, and strapping used to make boxes, including supplier-declared recycled-fibre details.",
+      "business_caveats": [
+        "Recycled-fibre figures are supplier-declared — no FSC Chain-of-Custody certification is claimed."
+      ]
+    },
+    {
+      "table_name": "employees",
+      "grain": "1 row per employee",
+      "primary_key": "employee_id",
+      "description": "Workforce master with departments, roles, and staggered joining dates.",
+      "allowed_enums": {
+        "department": [
+          "PRODUCTION",
+          "QUALITY",
+          "STORE",
+          "SALES",
+          "DISPATCH",
+          "ACCOUNTS",
+          "ADMIN"
+        ],
+        "employment_type": [
+          "PERMANENT",
+          "TEMPORARY",
+          "CONTRACT"
+        ],
+        "employee_status": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
+      "key_columns": {
+        "employee_id": "Unique employee ID (e.g., EMP-001).",
+        "department": "Functional department.",
+        "designation": "Job title.",
+        "employment_type": "PERMANENT, TEMPORARY, or CONTRACT.",
+        "joining_date": "Staggered joining date from 2022-01-01 onward."
+      },
+      "aggregatable_fields": [
+        "employee_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "Staggered joining dates reflecting ramp-up from startup to maturity"
+      ],
+      "business_category": "People & Staff",
+      "business_purpose": "Shows the factory and office workforce across production, quality, sales, dispatch, and accounts as the team grew over time.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "customers",
+      "grain": "1 row per customer",
+      "primary_key": "customer_id",
+      "description": "Business customers classified into SMALL_LOCAL, MEDIUM, and LARGE_COMMERCIAL commercial tiers.",
+      "allowed_enums": {
+        "customer_category": [
+          "SMALL_LOCAL",
+          "MEDIUM",
+          "LARGE_COMMERCIAL"
+        ],
+        "customer_status": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
+      "key_columns": {
+        "customer_id": "Unique customer ID (e.g., CUST-001).",
+        "customer_category": "Internal commercial tier (not statutory MSME classification).",
+        "registration_date": "Staggered onboarding date.",
+        "customer_status": "ACTIVE or INACTIVE."
+      },
+      "aggregatable_fields": [
+        "customer_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "customer_category is an internal commercial tier, not an official statutory MSME classification"
+      ],
+      "business_category": "Customers",
+      "business_purpose": "Profiles B2B buyers grouped into small local, medium, and large commercial tiers. Helps compare demand, pricing, and payment terms across segments.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "products",
+      "grain": "1 row per box SKU",
+      "primary_key": "product_id",
+      "description": "Corrugated box catalogue with dimensions (mm), ply, strength grade, printing flag, and unit_weight_kg.",
+      "allowed_enums": {
+        "ply_type": [
+          "3_PLY",
+          "5_PLY"
+        ],
+        "printing_required": [
+          true,
+          false
+        ],
+        "product_status": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
+      "key_columns": {
+        "product_id": "Unique box SKU ID (e.g., PROD-001).",
+        "length_mm": "Inner box length (mm).",
+        "width_mm": "Inner box width (mm).",
+        "height_mm": "Inner box height (mm).",
+        "ply_type": "3_PLY (single-wall) or 5_PLY (double-wall).",
+        "strength_grade": "Illustrative examples documented: 18_BF, 22_BF, ECT_32 (exhaustive allowed list requires confirmation).",
+        "unit_weight_kg": "Finished box weight (kg) used to convert box counts to MT.",
+        "printing_required": "TRUE if flexographic printing is required."
+      },
+      "aggregatable_fields": [
+        "product_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "unit_weight_kg converts box quantities into metric tonnes (MT = boxes * unit_weight_kg / 1000) for capacity checks",
+        "strength_grade lists illustrative examples only in Data Dictionary — confirm exhaustive list before filtering strictly"
+      ],
+      "business_category": "Box Catalogue",
+      "business_purpose": "Describes each custom corrugated box design, including dimensions, ply construction, printing needs, and box weight for capacity planning.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "procurement_records",
+      "grain": "1 row per PO material line",
+      "primary_key": "procurement_id",
+      "description": "Raw-material purchase lines, receipt inspection (accepted/rejected), costs, and single-settlement paid_date.",
+      "allowed_enums": {
+        "procurement_status": [
+          "PENDING",
+          "PARTIALLY_RECEIVED",
+          "COMPLETED",
+          "CANCELLED"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "ordered_quantity > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "received_quantity <= ordered_quantity",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "procurement_id": "Unique purchase-line ID.",
+        "supplier_id": "Linked supplier.",
+        "material_id": "Purchased raw material.",
+        "received_date": "Actual receipt date (nullable).",
+        "paid_date": "Single-settlement cash outflow date (NULL = unpaid payable).",
+        "accepted_quantity": "Quantity accepted into usable raw stock.",
+        "rejected_quantity": "Rejected at receipt (never enters usable stock).",
+        "total_purchase_cost": "Total purchase line cost (INR)."
+      },
+      "aggregatable_fields": [
+        "total_purchase_cost (SUM)",
+        "accepted_quantity (SUM within same unit_of_measure)",
+        "rejected_quantity (SUM within same unit_of_measure)"
+      ],
+      "special_treatment_fields": [
+        "Use accepted_quantity (not ordered_quantity or received_quantity) for usable stock additions",
+        "paid_date is single-settlement (partial supplier payments not modelled in v1)"
+      ],
+      "business_category": "Purchasing",
+      "business_purpose": "Tracks raw-material purchases, delivery inspection results, purchase costs, and payment dates. Helps review supplier quality and spending.",
+      "business_caveats": [
+        "Only accepted quantities enter usable raw-material stock."
+      ]
+    },
+    {
+      "table_name": "inventory",
+      "grain": "1 row per raw material or sample SKU",
+      "primary_key": "inventory_id",
+      "description": "Opening/current stock baseline for raw materials and rare showcase samples (no MTO customer-order pool).",
+      "allowed_enums": {
+        "inventory_type": [
+          "RAW_MATERIAL",
+          "FINISHED_SAMPLE"
+        ],
+        "inventory_purpose": [
+          "PRODUCTION",
+          "MARKETING",
+          "SHOWCASE"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "Exactly one of material_id or product_id is non-NULL",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "available_quantity >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "reserved_quantity >= 0",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "inventory_id": "Unique inventory record ID.",
+        "material_id": "Raw material SKU (mutually exclusive with product_id).",
+        "product_id": "Showcase/marketing sample box SKU only (mutually exclusive with material_id).",
+        "opening_quantity": "Baseline quantity on opening_balance_date.",
+        "available_quantity": "Current usable quantity.",
+        "reserved_quantity": "Current reserved quantity."
+      },
+      "aggregatable_fields": [
+        "available_quantity (SUM within same unit/material type)"
+      ],
+      "special_treatment_fields": [
+        "Mutually exclusive FK: either material_id OR product_id is populated, never both",
+        "No speculative finished-goods MTO stock pool exists; finished goods here are rare MARKETING/SHOWCASE samples only"
+      ],
+      "business_category": "Stock & Samples",
+      "business_purpose": "Holds opening and current stock for raw materials and a small number of marketing sample boxes. Helps monitor material readiness.",
+      "business_caveats": [
+        "Because boxes are made to order, there is no large speculative pool of finished customer boxes."
+      ]
+    },
+    {
+      "table_name": "inventory_adjustments",
+      "grain": "1 row per adjustment event",
+      "primary_key": "adjustment_id",
+      "description": "Sparse dated damage, shrinkage, count correction, and showcase issue deltas.",
+      "allowed_enums": {
+        "adjustment_type": [
+          "DAMAGE",
+          "SHRINKAGE",
+          "COUNT_CORRECTION",
+          "SHOWCASE_ISSUE"
+        ]
+      },
+      "key_columns": {
+        "adjustment_id": "Unique adjustment event ID.",
+        "inventory_id": "Adjusted inventory record.",
+        "adjustment_date": "Exact date of stock adjustment.",
+        "adjustment_type": "DAMAGE, SHRINKAGE, COUNT_CORRECTION, or SHOWCASE_ISSUE.",
+        "quantity_delta": "Signed stock delta (negative for damage/shrinkage/loss)."
+      },
+      "aggregatable_fields": [
+        "quantity_delta (SUM within same inventory_id / material unit)"
+      ],
+      "special_treatment_fields": [
+        "quantity_delta is signed (negative values represent stock reductions)"
+      ],
+      "business_category": "Stock & Samples",
+      "business_purpose": "Logs dated stock changes such as damage, shrinkage, count corrections, or sample issues. Helps keep stock balances accurate and explainable.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "customer_orders",
+      "grain": "1 row per customer order",
+      "primary_key": "order_id",
+      "description": "B2B order header with priority_tier, credit_days, totals, and status.",
+      "allowed_enums": {
+        "priority_tier": [
+          "URGENT",
+          "STANDARD"
+        ],
+        "credit_days": [
+          0,
+          15,
+          30,
+          45,
+          60
+        ],
+        "order_status": [
+          "PENDING",
+          "CONFIRMED",
+          "IN_PRODUCTION",
+          "PARTIALLY_DISPATCHED",
+          "COMPLETED",
+          "CANCELLED"
+        ],
+        "payment_status": [
+          "PENDING",
+          "PARTIAL",
+          "PAID"
+        ]
+      },
+      "key_columns": {
+        "order_id": "Unique order ID (e.g., ORD-0001).",
+        "customer_id": "Customer placing the order.",
+        "order_date": "Order placement date.",
+        "required_delivery_date": "Requested delivery date.",
+        "priority_tier": "URGENT or STANDARD.",
+        "credit_days": "Agreed credit window: 0, 15, 30, 45, or 60 days.",
+        "total_order_value": "Net order value = SUM(order_items.line_total) (INR)."
+      },
+      "aggregatable_fields": [
+        "order_id (COUNT DISTINCT)",
+        "subtotal (SUM)",
+        "discount_amount (SUM)",
+        "total_order_value (SUM)"
+      ],
+      "special_treatment_fields": [
+        "total_order_value is ordered value — use dispatch_records.billed_amount for recognized billed revenue",
+        "Observation period ends 2026-06-30 (2026 H1 is 6 months — do not compare directly to 12-month full years)"
+      ],
+      "business_category": "Orders & Sales",
+      "business_purpose": "Captures every business customer order with due dates, priority, credit window, and total ordered value. Helps gauge commercial demand.",
+      "business_caveats": [
+        "Ordered value is separate from billed revenue — revenue is recognised when goods are dispatched.",
+        "2026 H1 covers 6 months only, so avoid comparing its totals directly with full 12-month years."
+      ]
+    },
+    {
+      "table_name": "order_items",
+      "grain": "1 row per order SKU line",
+      "primary_key": "order_item_id",
+      "description": "Ordered quantities, list/net prices, and line totals driving MTO production.",
+      "logical_constraints": [
+        {
+          "rule": "ordered_quantity > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "line_total = ROUND(ordered_quantity * net_unit_price, 2)",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "order_item_id": "Unique order line ID.",
+        "order_id": "Parent order.",
+        "product_id": "Box SKU ordered.",
+        "ordered_quantity": "Boxes ordered.",
+        "list_unit_price": "Base commercial list price per box (INR).",
+        "discount_amount": "Line discount (INR).",
+        "net_unit_price": "Effective agreed price per box (INR).",
+        "line_total": "Net ordered line value (INR)."
+      },
+      "aggregatable_fields": [
+        "ordered_quantity (SUM boxes)",
+        "discount_amount (SUM)",
+        "line_total (SUM)"
+      ],
+      "special_treatment_fields": [
+        "list_unit_price and net_unit_price are per-box rates (do not SUM)"
+      ],
+      "business_category": "Orders & Sales",
+      "business_purpose": "Breaks customer orders down into box designs, quantities, discounts, and agreed prices. Drives what the factory needs to produce.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "production_records",
+      "grain": "1 row per production run",
+      "primary_key": "production_id",
+      "description": "Order-linked conversion runs tracking planned, actual, accepted, rejected, and pending_rework_quantity.",
+      "allowed_enums": {
+        "production_status": [
+          "PLANNED",
+          "IN_PROGRESS",
+          "COMPLETED"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "planned_quantity > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "accepted_quantity >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "rejected_quantity >= 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "actual_quantity == accepted_quantity + rejected_quantity + pending_rework_quantity",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "production_id": "Unique production run ID.",
+        "product_id": "Box SKU manufactured.",
+        "order_id": "Customer order (NULL only for showcase sample runs).",
+        "order_item_id": "Specific order line (NULL only for showcase sample runs).",
+        "production_date": "Production run date.",
+        "actual_quantity": "Total output before acceptance/rejection (boxes).",
+        "accepted_quantity": "Boxes passing final QC.",
+        "rejected_quantity": "Scrapped boxes.",
+        "pending_rework_quantity": "Boxes awaiting re-inspection."
+      },
+      "aggregatable_fields": [
+        "planned_quantity (SUM)",
+        "actual_quantity (SUM)",
+        "accepted_quantity (SUM)",
+        "rejected_quantity (SUM)",
+        "pending_rework_quantity (SUM)"
+      ],
+      "special_treatment_fields": [
+        "Distinguish box quantities (units) from finished output weight in MT (SUM(accepted_quantity * unit_weight_kg) / 1000)",
+        "Practical capacity ceiling is 100 MT/month finished output (1,200 MT/year)",
+        "order_id / order_item_id are NULL strictly for showcase sample runs"
+      ],
+      "business_category": "Production",
+      "business_purpose": "Tracks each manufacturing run against its customer order, showing accepted boxes, rejects, and items awaiting rework.",
+      "business_caveats": [
+        "Keep box unit counts separate from finished output weight in metric tonnes (MT) when checking the 100 MT/month capacity limit."
+      ]
+    },
+    {
+      "table_name": "production_material_usage",
+      "grain": "1 row per material consumed per run",
+      "primary_key": "usage_id",
+      "description": "Actual BOM material quantities consumed per production run.",
+      "logical_constraints": [
+        {
+          "rule": "quantity_used > 0",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "usage_id": "Unique material consumption record ID.",
+        "production_id": "Production run consuming the material.",
+        "material_id": "Raw material consumed.",
+        "quantity_used": "Actual BOM quantity consumed.",
+        "unit_of_measure": "Matches raw_materials.unit_of_measure."
+      },
+      "aggregatable_fields": [
+        "quantity_used (SUM grouped by material_id / unit_of_measure)"
+      ],
+      "special_treatment_fields": [
+        "Never SUM(quantity_used) across different units (SHEETS, KG, LITRES, ROLLS)"
+      ],
+      "business_category": "Production",
+      "business_purpose": "Records actual raw materials consumed during each production run. Helps measure material efficiency and cost of goods produced.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "quality_inspections",
+      "grain": "1 row per inspection event",
+      "primary_key": "inspection_id",
+      "description": "In-house QC checks (dimensions, moisture %) and periodic outsourced ECT/BF strength tests.",
+      "allowed_enums": {
+        "strength_test_unit": [
+          "KN_PER_M",
+          "BF",
+          "KGF"
+        ],
+        "inspection_result": [
+          "PASS",
+          "FAIL",
+          "PARTIAL_ACCEPTANCE"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "inspected_quantity > 0",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "inspection_id": "Unique inspection ID.",
+        "production_id": "Inspected production run.",
+        "inspection_date": "Date inspected.",
+        "inspected_quantity": "Boxes inspected.",
+        "accepted_quantity": "Passed boxes.",
+        "rejected_quantity": "Failed boxes.",
+        "moisture_pct": "Measured board moisture % (6%–9% typical).",
+        "strength_test_value": "Periodic outsourced ECT/BF strength result (nullable).",
+        "strength_test_unit": "KN_PER_M, BF, or KGF (nullable).",
+        "inspection_result": "PASS, FAIL, or PARTIAL_ACCEPTANCE."
+      },
+      "aggregatable_fields": [
+        "inspected_quantity (SUM)",
+        "accepted_quantity (SUM)",
+        "rejected_quantity (SUM)"
+      ],
+      "special_treatment_fields": [
+        "strength_test_value uses mixed units (strength_test_unit) and is sparsely populated — always filter/group by unit",
+        "moisture_pct is a percentage (use AVG, not SUM)"
+      ],
+      "business_category": "Quality Control",
+      "business_purpose": "Stores in-house quality checks and periodic lab strength tests on finished boxes. Helps monitor defects, moisture, and product reliability.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "dispatch_records",
+      "grain": "1 row per dispatch invoice line",
+      "primary_key": "dispatch_id",
+      "description": "Partial/full dispatches linked to order_item_id with dispatch-level invoice_ref, invoice_date, due_date, and billed_amount.",
+      "allowed_enums": {
+        "delivery_status": [
+          "IN_TRANSIT",
+          "DELIVERED",
+          "FAILED"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "invoice_date >= dispatch_date",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "due_date == invoice_date + credit_days",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "dispatched_quantity > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "billed_amount == ROUND(dispatched_quantity * net_unit_price, 2)",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "dispatch_records.order_id matches order_items.order_id for dispatch_records.order_item_id",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "dispatch_id": "Unique dispatch/invoice line ID.",
+        "order_id": "Linked customer order.",
+        "order_item_id": "Linked order item line.",
+        "dispatch_date": "Actual dispatch date.",
+        "invoice_ref": "Dispatch invoice number.",
+        "invoice_date": "Date revenue invoice is recognized (>= dispatch_date).",
+        "due_date": "Payment due date (invoice_date + credit_days).",
+        "dispatched_quantity": "Boxes dispatched.",
+        "billed_amount": "Recognized billed revenue amount (INR).",
+        "delivery_status": "IN_TRANSIT, DELIVERED, or FAILED."
+      },
+      "aggregatable_fields": [
+        "dispatch_id (COUNT DISTINCT)",
+        "dispatched_quantity (SUM boxes)",
+        "billed_amount (SUM recognized revenue)"
+      ],
+      "special_treatment_fields": [
+        "billed_amount represents invoiced revenue (separate from customer_orders.total_order_value and customer_payments.amount_paid)"
+      ],
+      "business_category": "Dispatches & Billing",
+      "business_purpose": "Follows partial and full shipments leaving the plant together with dispatch invoices and due dates. Serves as the basis for billed revenue.",
+      "business_caveats": [
+        "Recognised box-sales revenue comes from billed amounts on dispatch invoices."
+      ]
+    },
+    {
+      "table_name": "customer_payments",
+      "grain": "1 row per cash receipt",
+      "primary_key": "payment_id",
+      "description": "Advances (NULL dispatch_id for FIFO), partial payments, and final settlements linked to orders/dispatches.",
+      "allowed_enums": {
+        "payment_type": [
+          "ADVANCE",
+          "PARTIAL",
+          "FINAL_SETTLEMENT"
+        ],
+        "payment_method": [
+          "UPI",
+          "NEFT_RTGS",
+          "BANK_TRANSFER",
+          "CHEQUE",
+          "CASH"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "amount_paid > 0",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "dispatch_id IS NULL only when payment_type = 'ADVANCE'",
+          "enforced_by_db": false
+        },
+        {
+          "rule": "customer_payments.order_id matches dispatch_records.order_id whenever dispatch_id IS NOT NULL",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "payment_id": "Unique payment receipt ID.",
+        "order_id": "Linked customer order.",
+        "dispatch_id": "Linked dispatch invoice (NULL strictly for ADVANCE payments allocated FIFO).",
+        "payment_date": "Actual cash collection date.",
+        "amount_paid": "Cash collected (INR).",
+        "payment_type": "ADVANCE, PARTIAL, or FINAL_SETTLEMENT.",
+        "payment_method": "UPI, NEFT_RTGS, BANK_TRANSFER, CHEQUE, or CASH."
+      },
+      "aggregatable_fields": [
+        "payment_id (COUNT DISTINCT)",
+        "amount_paid (SUM cash collected)"
+      ],
+      "special_treatment_fields": [
+        "Unallocated ADVANCE rows (dispatch_id IS NULL) are customer liabilities allocated FIFO against order dispatches — do not drop NULL dispatch_id rows when summing cash collected"
+      ],
+      "business_category": "Collections",
+      "business_purpose": "Tracks customer cash receipts including advance payments, partial payments, and final settlements. Helps follow cash collections and receivables.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "expenses",
+      "grain": "1 row per expense or credit entry",
+      "primary_key": "expense_id",
+      "description": "Operating expenses, non-cash DEPRECIATION, TAX, and negative SCRAP_RECOVERY credit with single-settlement paid_date.",
+      "allowed_enums": {
+        "expense_category": [
+          "LABOUR",
+          "RENT",
+          "ELECTRICITY",
+          "WATER",
+          "MAINTENANCE",
+          "TRANSPORT",
+          "ADMIN",
+          "QUALITY_TESTING",
+          "DEPRECIATION",
+          "TAX",
+          "SCRAP_RECOVERY"
+        ],
+        "payment_status": [
+          "PAID",
+          "PENDING",
+          "NON_CASH"
+        ],
+        "payment_method": [
+          "BANK_TRANSFER",
+          "UPI",
+          "CASH",
+          "CHEQUE",
+          "NONE"
+        ]
+      },
+      "key_columns": {
+        "expense_id": "Unique expense or credit entry ID.",
+        "expense_category": "Operating cost category, DEPRECIATION, TAX, or SCRAP_RECOVERY credit.",
+        "expense_date": "Accrual/incurred date.",
+        "paid_date": "Single-settlement cash date (NULL for unpaid or NON_CASH DEPRECIATION).",
+        "amount": "Positive INR for expenses; NEGATIVE INR credit for SCRAP_RECOVERY.",
+        "payment_status": "PAID, PENDING, or NON_CASH."
+      },
+      "aggregatable_fields": [
+        "amount (SUM; note negative SCRAP_RECOVERY reduces net cost)"
+      ],
+      "special_treatment_fields": [
+        "SCRAP_RECOVERY is recorded as a NEGATIVE cost-reduction credit — exclude from box-sales revenue",
+        "DEPRECIATION is NON_CASH (excluded from cash flow operating outflows)",
+        "paid_date is single-settlement in v1"
+      ],
+      "business_category": "Costs & Expenses",
+      "business_purpose": "Captures factory and business expenses such as labour, rent, power, transport, depreciation, taxes, and credits from selling scrap.",
+      "business_caveats": [
+        "Scrap recovery is recorded as a cost reduction (negative entry), not as box-sales revenue."
+      ]
+    },
+    {
+      "table_name": "environmental_readings",
+      "grain": "1 row per month (54 rows)",
+      "primary_key": "reading_id",
+      "description": "Physical electricity (kWh), freshwater (litres), scrap generated (kg), and scrap recycled (kg).",
+      "logical_constraints": [
+        {
+          "rule": "scrap_recycled_kg <= scrap_generated_kg",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "reading_id": "Unique monthly reading ID.",
+        "reading_month": "First day of month (YYYY-MM-01); 54 rows covering 2022-01 to 2026-06.",
+        "electricity_kwh": "Total electricity consumed (kWh).",
+        "water_litres_fresh": "Direct municipal/freshwater used (litres).",
+        "scrap_generated_kg": "Total conversion trim & reject scrap (kg).",
+        "scrap_recycled_kg": "Scrap baled/sent for recycling (kg; <= scrap_generated_kg)."
+      },
+      "aggregatable_fields": [
+        "electricity_kwh (SUM)",
+        "water_litres_fresh (SUM)",
+        "scrap_generated_kg (SUM)",
+        "scrap_recycled_kg (SUM)"
+      ],
+      "special_treatment_fields": [
+        "Independent monthly table (54 rows); join to monthly aggregated production MT (do not join directly to raw production_records without aggregating first)",
+        "Freshwater-only in v1 (no treated-water reuse stream)"
+      ],
+      "business_category": "Sustainability",
+      "business_purpose": "Summarises monthly electricity use, freshwater consumption, scrap generated, and scrap recycled. Helps track environmental efficiency per tonne.",
+      "business_caveats": []
+    },
+    {
+      "table_name": "capital_and_financing_events",
+      "grain": "1 row per cash event",
+      "primary_key": "event_id",
+      "description": "Dated opening cash, equity infusions, loan disbursements, CapEx, principal repayments, and interest payments.",
+      "allowed_enums": {
+        "event_type": [
+          "OPENING_CASH",
+          "EQUITY_INFUSION",
+          "LOAN_DISBURSEMENT",
+          "CAPEX",
+          "LOAN_PRINCIPAL_REPAYMENT",
+          "LOAN_INTEREST_PAYMENT"
+        ],
+        "cash_flow_section": [
+          "OPENING",
+          "INVESTING",
+          "FINANCING"
+        ],
+        "cash_direction": [
+          "INFLOW",
+          "OUTFLOW"
+        ]
+      },
+      "logical_constraints": [
+        {
+          "rule": "amount > 0 (direction carried by cash_direction)",
+          "enforced_by_db": false
+        }
+      ],
+      "key_columns": {
+        "event_id": "Unique cash event ID.",
+        "event_date": "Exact event date.",
+        "event_type": "OPENING_CASH, EQUITY_INFUSION, LOAN_DISBURSEMENT, CAPEX, LOAN_PRINCIPAL_REPAYMENT, or LOAN_INTEREST_PAYMENT.",
+        "cash_flow_section": "OPENING, INVESTING, or FINANCING.",
+        "cash_direction": "INFLOW or OUTFLOW.",
+        "amount": "Strictly positive INR amount."
+      },
+      "aggregatable_fields": [
+        "amount (SUM signed by cash_direction: +INFLOW, -OUTFLOW)"
+      ],
+      "special_treatment_fields": [
+        "amount is ALWAYS positive — always apply cash_direction (INFLOW vs OUTFLOW) before summing",
+        "Never classify equity, loans, or opening cash as operating revenue"
+      ],
+      "business_category": "Capital & Funding",
+      "business_purpose": "Records opening cash, promoter equity, loans, machinery investments, and debt repayments. Supports complete cash-flow reconciliation.",
+      "business_caveats": [
+        "Equity and loan inflows are financing activities, not sales revenue."
+      ]
+    },
+    {
+      "table_name": "ground_truth_metrics",
+      "grain": "1 row per KPI benchmark",
+      "primary_key": null,
+      "description": "Standalone 8-column KPI benchmark reference table matching nova_retail and sidra_bank parity.",
+      "allowed_enums": {
+        "measurement_grain": [
+          "ENTERPRISE",
+          "ANNUAL",
+          "HALF_YEAR"
+        ],
+        "unit": [
+          "CURRENCY",
+          "PERCENT",
+          "MT",
+          "KWH_PER_MT",
+          "LITRES_PER_MT",
+          "DAYS",
+          "RATIO"
+        ]
+      },
+      "key_columns": {
+        "kpi_id": "Approved KPI identifier (e.g., KPI-FIN-01, KPI-OPS-01, KPI-ENV-01).",
+        "kpi_name": "Approved KPI name.",
+        "measurement_grain": "ENTERPRISE, ANNUAL, or HALF_YEAR.",
+        "measurement_period_start": "Start date of benchmark window.",
+        "measurement_period_end": "End date of benchmark window.",
+        "benchmark_value": "Verified benchmark value.",
+        "unit": "CURRENCY (INR), PERCENT, MT, KWH_PER_MT, LITRES_PER_MT, DAYS, or RATIO."
+      },
+      "aggregatable_fields": [],
+      "special_treatment_fields": [
+        "Standalone reference table (9 rows); do not SUM(benchmark_value) across mixed grains or units",
+        "2026 H1 (HALF_YEAR) is a 6-month partial year — do not compare directly to full 12-month ANNUAL figures"
+      ],
+      "business_category": "Benchmark Reference",
+      "business_purpose": "Stores pre-approved reference KPI values used internally to check analytical accuracy. Kept separate from day-to-day factory operations.",
+      "business_caveats": [
+        "For reference checks only — 2026 H1 values represent a 6-month partial year."
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "from_table": "procurement_records",
+      "from_column": "supplier_id",
+      "to_table": "suppliers",
+      "to_column": "supplier_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "procurement_records",
+      "from_column": "material_id",
+      "to_table": "raw_materials",
+      "to_column": "material_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "inventory",
+      "from_column": "material_id",
+      "to_table": "raw_materials",
+      "to_column": "material_id",
+      "cardinality": "1:1"
+    },
+    {
+      "from_table": "inventory",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "product_id",
+      "cardinality": "1:1"
+    },
+    {
+      "from_table": "inventory_adjustments",
+      "from_column": "inventory_id",
+      "to_table": "inventory",
+      "to_column": "inventory_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "inventory_adjustments",
+      "from_column": "recorded_by_employee_id",
+      "to_table": "employees",
+      "to_column": "employee_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "customer_orders",
+      "from_column": "customer_id",
+      "to_table": "customers",
+      "to_column": "customer_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "customer_orders",
+      "from_column": "handled_by_employee_id",
+      "to_table": "employees",
+      "to_column": "employee_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "order_id",
+      "to_table": "customer_orders",
+      "to_column": "order_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "product_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "production_records",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "product_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "production_records",
+      "from_column": "order_id",
+      "to_table": "customer_orders",
+      "to_column": "order_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "production_records",
+      "from_column": "order_item_id",
+      "to_table": "order_items",
+      "to_column": "order_item_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "production_material_usage",
+      "from_column": "production_id",
+      "to_table": "production_records",
+      "to_column": "production_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "production_material_usage",
+      "from_column": "material_id",
+      "to_table": "raw_materials",
+      "to_column": "material_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "quality_inspections",
+      "from_column": "production_id",
+      "to_table": "production_records",
+      "to_column": "production_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "dispatch_records",
+      "from_column": "order_id",
+      "to_table": "customer_orders",
+      "to_column": "order_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "dispatch_records",
+      "from_column": "order_item_id",
+      "to_table": "order_items",
+      "to_column": "order_item_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "dispatch_records",
+      "from_column": "handled_by_employee_id",
+      "to_table": "employees",
+      "to_column": "employee_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "customer_payments",
+      "from_column": "order_id",
+      "to_table": "customer_orders",
+      "to_column": "order_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "customer_payments",
+      "from_column": "dispatch_id",
+      "to_table": "dispatch_records",
+      "to_column": "dispatch_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "expenses",
+      "from_column": "incurred_by_employee_id",
+      "to_table": "employees",
+      "to_column": "employee_id",
+      "cardinality": "N:1"
+    },
+    {
+      "from_table": "expenses",
+      "from_column": "approved_by_employee_id",
+      "to_table": "employees",
+      "to_column": "employee_id",
+      "cardinality": "N:1"
+    }
+  ],
+  "bigquery_constraint_note": "In BigQuery, declared PRIMARY KEY (18) and FOREIGN KEY (23) constraints are NOT ENFORCED metadata declarations. Logical constraints and allowed_enums are documented from Sidra_Packaging_Industries_Data_Dictionary.md v1.0 and Database_Schema.md v1.0 and are not enforced as CHECK constraints by BigQuery DDL."
+}

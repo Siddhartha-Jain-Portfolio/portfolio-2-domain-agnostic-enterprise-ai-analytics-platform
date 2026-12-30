@@ -1,0 +1,1114 @@
+{
+  "package_id": "B02-STAGE4-PREP-v1.2",
+  "version": "v1.2",
+  "approved_query_ids": [
+    "NR-MQ1-001",
+    "NR-MQ1-002",
+    "NR-MQ1-003",
+    "NR-MQ1-004",
+    "NR-MQ2-GT-001"
+  ],
+  "not_executed_query_ids": [
+    "NR-MQ2-B01",
+    "NR-MQ2-B03-HOLD",
+    "NR-MQ2-B04-HOLD",
+    "NR-MQ2-B06-HOLD",
+    "NR-MQ2-B10-HOLD"
+  ],
+  "max_bytes_billed": 104857600,
+  "executed_at_utc": "2026-12-21T01:28:03.882441Z",
+  "results": [
+    {
+      "query_id": "NR-MQ1-001",
+      "criterion_or_rule_ref": "MQ1-D2-004",
+      "source_tables": [
+        "INFORMATION_SCHEMA.TABLES",
+        "INFORMATION_SCHEMA.COLUMNS"
+      ],
+      "timestamp_utc": "2026-12-21T01:27:43.340073Z",
+      "dry_run": {
+        "status": "Passed",
+        "details": {
+          "bytes_processed_estimate": 20971520,
+          "max_bytes_billed": 104857600
+        },
+        "error": null
+      },
+      "execution": {
+        "status": "Passed",
+        "details": {
+          "job_id": "cab367cb-f347-4bf3-b547-c81acf336a0a",
+          "bytes_processed": 20971520,
+          "bytes_billed": 20971520,
+          "max_bytes_billed": 104857600,
+          "row_count": 100,
+          "rows": [
+            {
+              "table_name": "customers",
+              "column_name": "city",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "customer_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "customer_segment",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "email",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "first_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "last_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "loyalty_tier",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "phone",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "region",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "signup_date",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "customers",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "benchmark_value",
+              "expected_type": "FLOAT64",
+              "actual_type": "FLOAT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "entity_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "kpi_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "kpi_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "measurement_grain",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "measurement_period_end",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "measurement_period_start",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "column_name": "unit",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "available_stock",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "inventory_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "last_restock_date",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "last_updated",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "product_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "reorder_point",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "reserved_stock",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "store_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "inventory",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "discount_amount",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "line_net_total",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "order_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "order_item_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "product_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "quantity",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "unit_price",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "order_items",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "customer_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "gross_amount",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "net_amount",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "order_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "order_status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "order_timestamp",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "payment_method",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "payment_status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "store_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "tax_amount",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "orders",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "category",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "is_active",
+              "expected_type": "BOOL",
+              "actual_type": "BOOL",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "product_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "product_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "sub_category",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "tax_rate",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "unit_cost",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "unit_price",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "products",
+              "column_name": "vendor_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "actual_delivery_date",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "expected_delivery_date",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "order_quantity",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "po_date",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "po_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "product_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "qc_status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "purchase_orders",
+              "column_name": "vendor_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "order_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "order_item_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "product_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "refund_amount",
+              "expected_type": "NUMERIC",
+              "actual_type": "NUMERIC",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "return_condition",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "return_date",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "return_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "return_reason",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "return_status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "returns",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "channel_type",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "city",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "opened_date",
+              "expected_type": "DATE",
+              "actual_type": "DATE",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "region",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "store_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "store_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "stores",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "contract_status",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "created_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "lead_time_days",
+              "expected_type": "INT64",
+              "actual_type": "INT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "primary_category",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "reliability_score",
+              "expected_type": "FLOAT64",
+              "actual_type": "FLOAT64",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "updated_at",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "TIMESTAMP",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "vendor_id",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            },
+            {
+              "table_name": "vendors",
+              "column_name": "vendor_name",
+              "expected_type": "STRING",
+              "actual_type": "STRING",
+              "schema_check_status": "MATCH"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "query_id": "NR-MQ1-002",
+      "criterion_or_rule_ref": "MQ1-D2-004",
+      "source_tables": [
+        "stores",
+        "products",
+        "customers",
+        "vendors",
+        "orders",
+        "order_items",
+        "returns",
+        "inventory",
+        "purchase_orders",
+        "ground_truth_metrics"
+      ],
+      "timestamp_utc": "2026-12-21T01:27:50.966023Z",
+      "dry_run": {
+        "status": "Passed",
+        "details": {
+          "bytes_processed_estimate": 0,
+          "max_bytes_billed": 104857600
+        },
+        "error": null
+      },
+      "execution": {
+        "status": "Passed",
+        "details": {
+          "job_id": "b3473e66-ca38-486f-9f4e-f75e9393be97",
+          "bytes_processed": 0,
+          "bytes_billed": 0,
+          "max_bytes_billed": 104857600,
+          "row_count": 10,
+          "rows": [
+            {
+              "table_name": "customers",
+              "actual_rows": 5000,
+              "expected_rows": 5000,
+              "row_diff": 0
+            },
+            {
+              "table_name": "ground_truth_metrics",
+              "actual_rows": 8,
+              "expected_rows": 8,
+              "row_diff": 0
+            },
+            {
+              "table_name": "inventory",
+              "actual_rows": 405,
+              "expected_rows": 405,
+              "row_diff": 0
+            },
+            {
+              "table_name": "order_items",
+              "actual_rows": 95000,
+              "expected_rows": 95000,
+              "row_diff": 0
+            },
+            {
+              "table_name": "orders",
+              "actual_rows": 35000,
+              "expected_rows": 35000,
+              "row_diff": 0
+            },
+            {
+              "table_name": "products",
+              "actual_rows": 45,
+              "expected_rows": 45,
+              "row_diff": 0
+            },
+            {
+              "table_name": "purchase_orders",
+              "actual_rows": 2500,
+              "expected_rows": 2500,
+              "row_diff": 0
+            },
+            {
+              "table_name": "returns",
+              "actual_rows": 6641,
+              "expected_rows": 6641,
+              "row_diff": 0
+            },
+            {
+              "table_name": "stores",
+              "actual_rows": 9,
+              "expected_rows": 9,
+              "row_diff": 0
+            },
+            {
+              "table_name": "vendors",
+              "actual_rows": 20,
+              "expected_rows": 20,
+              "row_diff": 0
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "query_id": "NR-MQ1-003",
+      "criterion_or_rule_ref": "MQ1-D2-008",
+      "source_tables": [
+        "orders",
+        "order_items",
+        "customers",
+        "products",
+        "returns",
+        "purchase_orders"
+      ],
+      "timestamp_utc": "2026-12-21T01:27:56.151033Z",
+      "dry_run": {
+        "status": "Passed",
+        "details": {
+          "bytes_processed_estimate": 2507835,
+          "max_bytes_billed": 104857600
+        },
+        "error": null
+      },
+      "execution": {
+        "status": "Passed",
+        "details": {
+          "job_id": "54e98023-d7ff-49e7-bdb4-8ca3713b1394",
+          "bytes_processed": 2507835,
+          "bytes_billed": 62914560,
+          "max_bytes_billed": 104857600,
+          "row_count": 6,
+          "rows": [
+            {
+              "table_name": "customers",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            },
+            {
+              "table_name": "order_items",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            },
+            {
+              "table_name": "orders",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            },
+            {
+              "table_name": "products",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            },
+            {
+              "table_name": "purchase_orders",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            },
+            {
+              "table_name": "returns",
+              "null_pk_cnt": 0,
+              "dup_key_values": 0,
+              "excess_dup_rows": 0
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "query_id": "NR-MQ1-004",
+      "criterion_or_rule_ref": "MQ1-D2-014",
+      "source_tables": [
+        "stores",
+        "orders"
+      ],
+      "timestamp_utc": "2026-12-21T01:28:01.200344Z",
+      "dry_run": {
+        "status": "Failed",
+        "details": {},
+        "error": "400 POST https://bigquery.googleapis.com/bigquery/v2/projects/portfolio-2-enterprise-ai/jobs?prettyPrint=false: Unrecognized name: val at [1:291]\n\nLocation: None\nJob ID: 0511e9ad-eccb-47c0-836c-295e09e93223\n"
+      },
+      "execution": null
+    },
+    {
+      "query_id": "NR-MQ2-GT-001",
+      "criterion_or_rule_ref": "Ground-Truth-Readiness",
+      "source_tables": [
+        "ground_truth_metrics"
+      ],
+      "timestamp_utc": "2026-12-21T01:28:01.908416Z",
+      "dry_run": {
+        "status": "Passed",
+        "details": {
+          "bytes_processed_estimate": 684,
+          "max_bytes_billed": 104857600
+        },
+        "error": null
+      },
+      "execution": {
+        "status": "Passed",
+        "details": {
+          "job_id": "3bd7f811-e8b1-4599-95be-93c2066a01db",
+          "bytes_processed": 684,
+          "bytes_billed": 10485760,
+          "max_bytes_billed": 104857600,
+          "row_count": 8,
+          "rows": [
+            {
+              "kpi_id": "KPI-CUST-01",
+              "kpi_name": "Approved Product Return Record Rate",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2024-01-01",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 5.977147489619965,
+              "unit": "PERCENT"
+            },
+            {
+              "kpi_id": "KPI-CUST-02",
+              "kpi_name": "E-Commerce Order Fulfillment Rate",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2024-01-01",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 92.51412429378531,
+              "unit": "PERCENT"
+            },
+            {
+              "kpi_id": "KPI-FIN-01",
+              "kpi_name": "Gross Profit Margin",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2024-01-01",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 27.7061258,
+              "unit": "PERCENT"
+            },
+            {
+              "kpi_id": "KPI-FIN-02",
+              "kpi_name": "Average Order Value",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2024-01-01",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 21077.520420924,
+              "unit": "CURRENCY"
+            },
+            {
+              "kpi_id": "KPI-FIN-03",
+              "kpi_name": "Net Revenue Realization Rate",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2024-01-01",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 93.300169,
+              "unit": "PERCENT"
+            },
+            {
+              "kpi_id": "KPI-OPS-01",
+              "kpi_name": "Inventory Stock Value",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2026-06-30",
+              "measurement_period_end": "2026-06-30",
+              "benchmark_value": 117201087.39,
+              "unit": "CURRENCY"
+            },
+            {
+              "kpi_id": "KPI-OPS-02",
+              "kpi_name": "Vendor Lead-Time Compliance Rate",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2023-12-23",
+              "measurement_period_end": "2026-07-01",
+              "benchmark_value": 72.29647630619684,
+              "unit": "PERCENT"
+            },
+            {
+              "kpi_id": "KPI-OPS-03",
+              "kpi_name": "Current Stockout Rate",
+              "measurement_grain": "ENTERPRISE",
+              "entity_id": null,
+              "measurement_period_start": "2026-06-30",
+              "measurement_period_end": "2026-06-30",
+              "benchmark_value": 0.0,
+              "unit": "PERCENT"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  ],
+  "nr_mq1_004_rerun": {
+    "query_id": "NR-MQ1-004",
+    "timestamp_utc": "2026-12-21T01:53:43.201301Z",
+    "dry_run": {
+      "status": "Passed",
+      "details": {
+        "bytes_processed_estimate": 385060,
+        "max_bytes_billed": 104857600
+      },
+      "error": null
+    },
+    "execution": {
+      "status": "Passed",
+      "details": {
+        "job_id": "a4e36009-9733-46e9-91ec-b1f66f630883",
+        "bytes_processed": 385060,
+        "bytes_billed": 20971520,
+        "max_bytes_billed": 104857600,
+        "row_count": 9,
+        "rows": [
+          {
+            "field_name": "orders.order_status",
+            "val": "CANCELLED",
+            "cnt": 1322
+          },
+          {
+            "field_name": "orders.order_status",
+            "val": "DISPATCHED",
+            "cnt": 30
+          },
+          {
+            "field_name": "orders.order_status",
+            "val": "FULFILLED",
+            "cnt": 33569
+          },
+          {
+            "field_name": "orders.order_status",
+            "val": "PENDING",
+            "cnt": 36
+          },
+          {
+            "field_name": "orders.order_status",
+            "val": "PROCESSING",
+            "cnt": 43
+          },
+          {
+            "field_name": "stores.region",
+            "val": "East",
+            "cnt": 2
+          },
+          {
+            "field_name": "stores.region",
+            "val": "North",
+            "cnt": 3
+          },
+          {
+            "field_name": "stores.region",
+            "val": "South",
+            "cnt": 2
+          },
+          {
+            "field_name": "stores.region",
+            "val": "West",
+            "cnt": 2
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

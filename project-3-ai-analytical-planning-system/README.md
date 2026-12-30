@@ -1,8 +1,8 @@
 # Project 3 — AI Analytical Planning System
 
-- **Purpose:** Designs the analytical logic needed to answer a business question accurately.
-- **Problem Addressed:** Ensures KPI definitions, filters, joins, grain, and aggregations are planned before SQL generation.
-- **Main Responsibility:** Produce a structured analytical execution specification.
-- **Expected Primary Output:** Analytical Execution Blueprint instance.
-- **Platform Connection:** Translates Project 2 dataset mappings into executable plans for Project 4.
-- **Current Status:** Initial README placeholder. Approved deliverables will be added in a subsequent update.
+Produces structured analytical execution blueprints specifying grain, metrics, KPI definitions, joins, and filters from validated Project 1 and Project 2 outputs (no SQL generation).
+
+## Runtime Specifications (`specs/`)
+- `Project3_Analytical_Execution_Blueprint_Specification_JSON.json`
+- `Project3_Analytical_Execution_Blueprint_Instance.schema.json`
+- `Project3_System_Instructions.md`

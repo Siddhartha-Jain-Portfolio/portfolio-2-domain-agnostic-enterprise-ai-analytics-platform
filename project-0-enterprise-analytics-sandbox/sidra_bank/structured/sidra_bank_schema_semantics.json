@@ -1,0 +1,687 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "sidra_bank",
+  "domain_name": "Sidra Bank",
+  "owner_approval_status": "APPROVED_FROM_V2_BASELINE",
+  "tables": {
+    "branches": {
+      "entity_class": "Master",
+      "grain": "One record per district branch (5 fixed branches)",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "branch_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "district": [
+          "Fatehpur",
+          "Bahraich",
+          "Siddharthnagar",
+          "Chitrakoot",
+          "Balrampur"
+        ],
+        "status": [
+          "ACTIVE"
+        ]
+      },
+      "description": "The 5 fixed district-based branches in Uttar Pradesh with staggered opening dates (2022–2024).",
+      "key_columns": {
+        "branch_id": "Unique branch identifier (BR-001 to BR-005).",
+        "branch_name": "Branch name (same as district name).",
+        "district": "District in Uttar Pradesh: Fatehpur, Bahraich, Siddharthnagar, Chitrakoot, or Balrampur.",
+        "state": "Operating state (Uttar Pradesh).",
+        "opening_date": "Branch opening date (staggered half-yearly from 2022-01-01 to 2024-01-01).",
+        "status": "Operational status (ACTIVE)."
+      },
+      "aggregatable_fields": [
+        "branch_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "5 fixed branches; staggered opening dates affect historical branch comparisons"
+      ],
+      "business_category": "Branch Network",
+      "business_purpose": "Covers Sidra Bank's five district branches in Uttar Pradesh and when each opened. Helps put growth comparisons between older and newer branches in context.",
+      "business_caveats": [
+        "Branches opened gradually between 2022 and 2024, so newer branches naturally have shorter histories."
+      ]
+    },
+    "employees": {
+      "entity_class": "Master",
+      "grain": "One record per employee",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "employee_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "role": [
+          "BRANCH_MANAGER",
+          "CUSTOMER_SERVICE_OFFICER",
+          "LOAN_OFFICER",
+          "CASHIER"
+        ],
+        "employment_status": [
+          "ACTIVE"
+        ]
+      },
+      "description": "Branch and bank staff with role, joining/departure dates, employment status, and monthly salary.",
+      "key_columns": {
+        "employee_id": "Unique employee identifier.",
+        "full_name": "Synthetic employee name.",
+        "branch_id": "Assigned branch.",
+        "role": "BRANCH_MANAGER, CUSTOMER_SERVICE_OFFICER, LOAN_OFFICER, or CASHIER.",
+        "joining_date": "Date employee joined.",
+        "departure_date": "Date employee left (nullable if active).",
+        "monthly_salary": "Monthly salary in INR (NUMERIC)."
+      },
+      "aggregatable_fields": [
+        "employee_id (COUNT DISTINCT)",
+        "monthly_salary (SUM for monthly run-rate)"
+      ],
+      "special_treatment_fields": [
+        "monthly_salary is a monthly rate, not cumulative lifetime payroll"
+      ],
+      "business_category": "People & Staff",
+      "business_purpose": "Tracks bank staff across branches, their roles, and tenure. Helps understand staffing levels alongside branch activity and operating costs.",
+      "business_caveats": []
+    },
+    "customers": {
+      "entity_class": "Master",
+      "grain": "One record per actual customer holding >= 1 savings or loan account",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "customer_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "credit_history_type": [
+          "ESTABLISHED",
+          "FIRST_TIME"
+        ]
+      },
+      "notes": "Rejected non-customer applicants are NOT stored here; no real Aadhaar data.",
+      "description": "Actual bank customers holding at least one savings or loan account (excludes rejected non-customer applicants).",
+      "key_columns": {
+        "customer_id": "Unique customer identifier.",
+        "district": "Customer district (matches branch network).",
+        "branch_id": "Home branch serving the customer.",
+        "occupation": "Customer occupation category.",
+        "monthly_net_income": "Reported monthly net income (INR).",
+        "credit_history_type": "ESTABLISHED or FIRST_TIME.",
+        "registration_date": "Customer onboarding date.",
+        "phone_synthetic": "Synthetic 10-digit phone starting with 9 (no real Aadhaar or PII)."
+      },
+      "aggregatable_fields": [
+        "customer_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "Rejected non-customer loan applicants are NOT stored here (see loan_applications.applicant_ref)",
+        "monthly_net_income is a per-customer monthly figure (average carefully; avoid double counting across loans/accounts)"
+      ],
+      "business_category": "Customers",
+      "business_purpose": "Profiles active bank customers who hold a savings account or loan. Helps understand household reach, occupations, and income segments served.",
+      "business_caveats": [
+        "Rejected loan applicants who are not existing customers do not appear here."
+      ]
+    },
+    "savings_accounts": {
+      "entity_class": "Account Position",
+      "grain": "One record per basic savings account",
+      "is_snapshot": true,
+      "primary_key": {
+        "column": "account_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "product_type": [
+          "BASIC_SAVINGS"
+        ],
+        "account_status": [
+          "ACTIVE",
+          "CLOSED"
+        ]
+      },
+      "description": "Basic zero-balance savings accounts (4.00% annual interest) with cutoff balance as of 2026-06-30.",
+      "key_columns": {
+        "account_id": "Unique savings account identifier.",
+        "customer_id": "Account holder.",
+        "branch_id": "Branch holding the account.",
+        "product_type": "BASIC_SAVINGS.",
+        "opened_date": "Account opening date.",
+        "opening_balance": "Initial account balance (INR).",
+        "current_balance_cutoff": "Account balance snapshot at observation cutoff 2026-06-30 (INR).",
+        "interest_rate_pct": "Fixed annual savings interest rate (4.00%).",
+        "min_balance_required": "Minimum balance requirement (always 0.00 INR).",
+        "account_status": "ACTIVE or CLOSED."
+      },
+      "aggregatable_fields": [
+        "account_id (COUNT DISTINCT)",
+        "current_balance_cutoff (SUM at 2026-06-30 cutoff)"
+      ],
+      "special_treatment_fields": [
+        "current_balance_cutoff is a point-in-time snapshot as of 2026-06-30 (use account_transactions carry-forward for historical month-ends)",
+        "interest_rate_pct is a rate (do not SUM)"
+      ],
+      "business_category": "Deposits & Savings",
+      "business_purpose": "Holds every basic zero-balance savings account opened with the bank, showing account status and balances at the end of the observation period.",
+      "business_caveats": [
+        "Ending balances reflect a snapshot as of 30 June 2026."
+      ]
+    },
+    "account_transactions": {
+      "entity_class": "Transaction",
+      "grain": "One record per deposit, withdrawal, or quarterly interest credit",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "txn_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "txn_type": [
+          "DEPOSIT",
+          "WITHDRAWAL",
+          "SAVINGS_INTEREST_CREDIT"
+        ]
+      },
+      "notes": "balance_after is a non-additive per-account running balance. Never SUM(balance_after) across transactions; for month-end or period-end deposit totals, take each account's latest available balance_after as of period end (carrying forward the prior balance for accounts with no transaction in that period) before summing across accounts.",
+      "description": "Savings deposits, withdrawals, and quarterly interest credits with per-account running balance.",
+      "key_columns": {
+        "txn_id": "Unique savings transaction identifier.",
+        "account_id": "Linked savings account.",
+        "transaction_date": "Transaction date (YYYY-MM-DD).",
+        "txn_type": "DEPOSIT, WITHDRAWAL, or SAVINGS_INTEREST_CREDIT (interest expense to the bank).",
+        "amount": "Transaction amount (INR).",
+        "balance_after": "Running balance of that account immediately after this transaction (INR)."
+      },
+      "aggregatable_fields": [
+        "txn_id (COUNT DISTINCT)",
+        "amount (SUM filtered by txn_type)"
+      ],
+      "special_treatment_fields": [
+        "balance_after is NON-ADDITIVE across transactions — NEVER SUM(balance_after); carry forward each account's latest balance as of period end before summing across accounts",
+        "SAVINGS_INTEREST_CREDIT represents interest expense for the bank, not revenue"
+      ],
+      "business_category": "Deposits & Savings",
+      "business_purpose": "Follows day-to-day deposits, withdrawals, and quarterly savings interest credited to customers. Helps track saving habits and deposit growth over time.",
+      "business_caveats": [
+        "Running account balances should never be added together across multiple transactions.",
+        "Quarterly savings interest is a cost to the bank, not revenue."
+      ]
+    },
+    "loan_applications": {
+      "entity_class": "Transaction",
+      "grain": "One record per personal or small business loan application",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "application_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "loan_type": [
+          "PERSONAL",
+          "SMALL_BUSINESS"
+        ],
+        "application_status": [
+          "APPROVED",
+          "REJECTED"
+        ]
+      },
+      "description": "All personal and small business loan applications, including rejected non-customer applicants.",
+      "key_columns": {
+        "application_id": "Unique loan application identifier.",
+        "customer_id": "Existing customer ID (NULL strictly for rejected non-customer applicants).",
+        "applicant_ref": "Applicant reference ID (identifies rejected non-customers when customer_id is NULL).",
+        "branch_id": "Branch processing the application.",
+        "loan_type": "PERSONAL (<= ₹1,00,000, 24 mo, 14%) or SMALL_BUSINESS (₹3L–₹10L, 36/60 mo, 12%).",
+        "requested_amount": "Requested loan amount (INR).",
+        "tenure_months": "Requested loan tenure in months.",
+        "application_date": "Date application was submitted.",
+        "decision_date": "Date approval/rejection decision was made.",
+        "application_status": "APPROVED or REJECTED."
+      },
+      "aggregatable_fields": [
+        "application_id (COUNT DISTINCT)",
+        "requested_amount (SUM)"
+      ],
+      "special_treatment_fields": [
+        "customer_id is nullable for rejected non-customer applicants — use application_id or applicant_ref when counting all applications"
+      ],
+      "business_category": "Lending",
+      "business_purpose": "Captures every personal and small business loan request, including declined applications. Helps track credit demand and approval rates.",
+      "business_caveats": []
+    },
+    "credit_assessments": {
+      "entity_class": "Transaction",
+      "grain": "One record per loan application (1:1)",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "assessment_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "assessment_route": [
+          "CIBIL",
+          "ALTERNATIVE"
+        ],
+        "assessment_outcome": [
+          "ELIGIBLE",
+          "MANUAL_REVIEW_APPROVED",
+          "DECLINED"
+        ]
+      },
+      "description": "1:1 underwriting assessment per loan application via either CIBIL bureau or alternative scoring.",
+      "key_columns": {
+        "assessment_id": "Unique assessment identifier.",
+        "application_id": "Linked loan application (1:1).",
+        "customer_id": "Customer ID if existing customer (nullable).",
+        "assessed_by_employee_id": "Staff member who performed the assessment.",
+        "assessment_route": "CIBIL (cibil_score populated) or ALTERNATIVE (alt_* scores populated).",
+        "cibil_score": "Bureau score when route = CIBIL (NULL for ALTERNATIVE).",
+        "alt_behaviour_score": "Alternative behavioural score 0–50 (NULL for CIBIL).",
+        "alt_questionnaire_score": "Alternative questionnaire score 0–50 (NULL for CIBIL).",
+        "alt_total_score": "Sum of alternative scores 0–100 (NULL for CIBIL).",
+        "emi_to_income_ratio": "Decimal EMI-to-income ratio (standard rule <= 0.45).",
+        "assessment_outcome": "ELIGIBLE, MANUAL_REVIEW_APPROVED, or DECLINED."
+      },
+      "aggregatable_fields": [
+        "assessment_id (COUNT DISTINCT)"
+      ],
+      "special_treatment_fields": [
+        "cibil_score and alt_* scores are mutually exclusive by assessment_route (NULLs are intentional)",
+        "Scores and emi_to_income_ratio are non-additive ratios/scores (use AVG, not SUM)"
+      ],
+      "business_category": "Lending",
+      "business_purpose": "Documents how each loan application was reviewed — either using a credit-bureau score or an alternative assessment for first-time borrowers.",
+      "business_caveats": [
+        "Each application uses one assessment route only, so scores from the other route are intentionally blank."
+      ]
+    },
+    "loans": {
+      "entity_class": "Account Position",
+      "grain": "One record per approved and disbursed loan (cutoff snapshot 2026-06-30)",
+      "is_snapshot": true,
+      "primary_key": {
+        "column": "loan_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "loan_type": [
+          "PERSONAL",
+          "SMALL_BUSINESS"
+        ],
+        "asset_classification": [
+          "STANDARD",
+          "SMA_0",
+          "SMA_1",
+          "SMA_2",
+          "NPA",
+          "CLOSED"
+        ],
+        "loan_status": [
+          "ACTIVE",
+          "CLOSED",
+          "NPA"
+        ]
+      },
+      "description": "Approved and disbursed personal and small business loans with repayment/NPA position at cutoff 2026-06-30.",
+      "key_columns": {
+        "loan_id": "Unique loan identifier.",
+        "application_id": "Approved originating application (1:1).",
+        "customer_id": "Borrowing customer.",
+        "branch_id": "Disbursing branch.",
+        "loan_type": "PERSONAL (14% p.a.) or SMALL_BUSINESS (12% p.a.).",
+        "principal_amount": "Original disbursed loan principal (INR).",
+        "interest_rate_pct": "Annual lending interest rate (%).",
+        "tenure_months": "Loan tenure in months.",
+        "monthly_emi": "Scheduled monthly EMI (INR).",
+        "disbursement_date": "Date loan was disbursed.",
+        "total_principal_paid_cutoff": "Cumulative principal repaid through 2026-06-30 (INR).",
+        "total_interest_paid_cutoff": "Cumulative interest paid through 2026-06-30 (INR).",
+        "outstanding_principal_cutoff": "Remaining unpaid principal snapshot at 2026-06-30 (INR).",
+        "dpd_cutoff": "Days past due at 2026-06-30.",
+        "asset_classification": "STANDARD, SMA_0 (1–30d), SMA_1 (31–60d), SMA_2 (61–90d), NPA (>90d), or CLOSED.",
+        "npa_flag": "TRUE if loan is classified as NPA (>90 DPD).",
+        "loan_status": "ACTIVE, CLOSED, or NPA."
+      },
+      "aggregatable_fields": [
+        "loan_id (COUNT DISTINCT)",
+        "principal_amount (SUM for total disbursed)",
+        "outstanding_principal_cutoff (SUM at 2026-06-30 cutoff)"
+      ],
+      "special_treatment_fields": [
+        "Distinguish disbursed principal_amount from ending outstanding_principal_cutoff (2026-06-30 snapshot)",
+        "Borrower default rate uses DISTINCT customer_id with NPA loan ÷ DISTINCT customer_id with loans (not raw loan count)",
+        "interest_rate_pct, monthly_emi, and dpd_cutoff must not be summed as totals"
+      ],
+      "business_category": "Lending",
+      "business_purpose": "Summarises every approved and disbursed loan, showing original loan size, repayments to date, remaining balance, and whether any loan is overdue or NPA.",
+      "business_caveats": [
+        "Keep original disbursed loan amounts distinct from remaining unpaid balances as of 30 June 2026."
+      ]
+    },
+    "loan_repayments": {
+      "entity_class": "Transaction",
+      "grain": "One record per due monthly installment through 2026-06-30",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "repayment_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "payment_status": [
+          "PAID",
+          "PARTIAL",
+          "MISSED"
+        ]
+      },
+      "description": "Monthly loan installments due through 2026-06-30 separating principal, collected interest, and unpaid interest.",
+      "key_columns": {
+        "repayment_id": "Unique installment record ID.",
+        "loan_id": "Parent loan.",
+        "installment_no": "Installment sequence number.",
+        "due_date": "Installment due date.",
+        "payment_date": "Actual payment date (NULL if MISSED).",
+        "scheduled_amount": "Scheduled installment amount (INR).",
+        "amount_paid": "Total cash paid for this installment (INR).",
+        "principal_component_paid": "Principal portion repaid — NEVER interest income.",
+        "interest_component_paid": "Cash-basis loan interest income when payment_date IS NOT NULL.",
+        "unpaid_interest": "Overdue uncollected interest (excluded from cash-basis income).",
+        "payment_status": "PAID, PARTIAL, or MISSED.",
+        "outstanding_principal_after": "Loan remaining principal balance after this installment (non-additive)."
+      },
+      "aggregatable_fields": [
+        "amount_paid (SUM)",
+        "principal_component_paid (SUM)",
+        "interest_component_paid (SUM where payment_date IS NOT NULL)",
+        "unpaid_interest (SUM)"
+      ],
+      "special_treatment_fields": [
+        "principal_component_paid is NEVER operating/interest revenue",
+        "interest_component_paid recognizes cash-basis revenue ONLY when payment_date IS NOT NULL",
+        "outstanding_principal_after is a non-additive running balance (do not SUM across installments)"
+      ],
+      "business_category": "Lending",
+      "business_purpose": "Tracks monthly loan installments due through June 2026, separating repaid principal, collected interest, and missed payments.",
+      "business_caveats": [
+        "Only collected interest counts as loan interest income — repaid principal is never income.",
+        "Overdue unpaid interest is excluded from cash-basis interest income."
+      ]
+    },
+    "expenses": {
+      "entity_class": "Transaction",
+      "grain": "One record per branch, employee-linked, or central bank expense",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "expense_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "category": [
+          "SALARY",
+          "BRANCH_RENT",
+          "UTILITIES",
+          "STATIONERY_ADMIN",
+          "LOAN_OFFICER_TRAVEL",
+          "FIELD_VERIFICATION",
+          "IT_COMPLIANCE"
+        ]
+      },
+      "description": "Operating expenses at central, branch, or employee level (salary, rent, utilities, travel, IT/compliance).",
+      "key_columns": {
+        "expense_id": "Unique expense record ID.",
+        "expense_date": "Date expense was incurred.",
+        "branch_id": "Branch associated with expense (NULL for central bank expenses).",
+        "category": "SALARY, BRANCH_RENT, UTILITIES, STATIONERY_ADMIN, LOAN_OFFICER_TRAVEL, FIELD_VERIFICATION, or IT_COMPLIANCE.",
+        "amount": "Expense amount in INR.",
+        "incurred_by_employee_id": "Employee incurring expense (nullable).",
+        "approved_by_employee_id": "Approving employee."
+      },
+      "aggregatable_fields": [
+        "expense_id (COUNT DISTINCT)",
+        "amount (SUM)"
+      ],
+      "special_treatment_fields": [
+        "branch_id is NULL for central head-office expenses; do not drop NULLs when summing total bank expenses"
+      ],
+      "business_category": "Costs & Expenses",
+      "business_purpose": "Records branch and head-office operating expenses such as salaries, rent, utilities, and travel. Helps measure cost efficiency and profitability.",
+      "business_caveats": []
+    },
+    "funding_sources": {
+      "entity_class": "Reference / Capital",
+      "grain": "One record per equity capital or term debt tranche",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "funding_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "source_type": [
+          "PROMOTER_EQUITY",
+          "MEMBER_EQUITY",
+          "TERM_DEBT"
+        ]
+      },
+      "notes": "Never treated as operating revenue.",
+      "description": "Equity capital (₹4.0 Cr) and term debt (₹2.0 Cr) tranches funding the bank — separate from revenue.",
+      "key_columns": {
+        "funding_id": "Unique funding tranche identifier.",
+        "source_type": "PROMOTER_EQUITY, MEMBER_EQUITY, or TERM_DEBT.",
+        "source_name": "Funding source description.",
+        "amount": "Capital/debt amount received (INR).",
+        "received_date": "Date funds were received.",
+        "interest_rate_pct": "Annual debt interest rate where repayable.",
+        "repayable_flag": "Indicates whether funds are repayable debt."
+      },
+      "aggregatable_fields": [
+        "amount (SUM grouped by source_type for capital structure)"
+      ],
+      "special_treatment_fields": [
+        "NEVER classify equity or debt funding inflows as operating revenue"
+      ],
+      "business_category": "Capital & Funding",
+      "business_purpose": "Tracks equity capital and term debt used to fund the bank. Helps explain the bank's financial foundation separately from banking revenue.",
+      "business_caveats": [
+        "Capital and debt inflows are never counted as operating revenue."
+      ]
+    },
+    "loan_outcomes": {
+      "entity_class": "Observation",
+      "grain": "One periodic observation per loan (1:N with loans)",
+      "is_snapshot": false,
+      "primary_key": {
+        "column": "outcome_id",
+        "declared_in_db": false,
+        "enforced_by_db": false
+      },
+      "allowed_enums": {
+        "business_status": [
+          "OPERATING",
+          "EXPANDED",
+          "CLOSED"
+        ],
+        "sales_change_band": [
+          "INCREASED",
+          "STABLE",
+          "DECLINED"
+        ]
+      },
+      "notes": "Non-causal observations; business fields populated for SMALL_BUSINESS only; satisfaction_score applies to both loan types.",
+      "description": "Periodic non-causal post-disbursement observations for business outcomes (small business only) and satisfaction (all loans).",
+      "key_columns": {
+        "outcome_id": "Unique outcome observation ID.",
+        "loan_id": "Observed loan.",
+        "loan_type": "PERSONAL or SMALL_BUSINESS.",
+        "observation_date": "Date observation was recorded.",
+        "business_status": "OPERATING, EXPANDED, or CLOSED (SMALL_BUSINESS only; NULL for PERSONAL).",
+        "added_workers": "Reported worker count change (SMALL_BUSINESS only; NULL for PERSONAL).",
+        "sales_change_band": "INCREASED, STABLE, or DECLINED (SMALL_BUSINESS only; NULL for PERSONAL).",
+        "satisfaction_score": "Customer satisfaction score 1–5 (both PERSONAL and SMALL_BUSINESS).",
+        "feedback_theme": "Qualitative theme (FAIR_PROCESS, TIMELY_DISBURSEMENT, HELPFUL_STAFF, CLEAR_TERMS, REPAYMENT_PRESSURE, SLOW_APPROVAL)."
+      },
+      "aggregatable_fields": [
+        "outcome_id (COUNT DISTINCT)",
+        "satisfaction_score (AVG)"
+      ],
+      "special_treatment_fields": [
+        "Non-causal observational records — do not claim loan caused business expansion",
+        "business_status, added_workers, and sales_change_band are populated for SMALL_BUSINESS only (NULL for PERSONAL is expected)"
+      ],
+      "business_category": "Borrower Feedback",
+      "business_purpose": "Captures periodic post-loan check-ins on customer satisfaction and small-business activity. Helps understand borrower experiences over time.",
+      "business_caveats": [
+        "These are observational check-ins and do not prove that a loan caused business growth.",
+        "Business status and sales trends apply only to small business loans."
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "child_table": "employees",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "customers",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "savings_accounts",
+      "foreign_key": "customer_id",
+      "parent_table": "customers",
+      "parent_pk": "customer_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "savings_accounts",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "account_transactions",
+      "foreign_key": "account_id",
+      "parent_table": "savings_accounts",
+      "parent_pk": "account_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loan_applications",
+      "foreign_key": "customer_id",
+      "parent_table": "customers",
+      "parent_pk": "customer_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loan_applications",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "credit_assessments",
+      "foreign_key": "application_id",
+      "parent_table": "loan_applications",
+      "parent_pk": "application_id",
+      "cardinality": "1:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "credit_assessments",
+      "foreign_key": "assessed_by_employee_id",
+      "parent_table": "employees",
+      "parent_pk": "employee_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loans",
+      "foreign_key": "application_id",
+      "parent_table": "loan_applications",
+      "parent_pk": "application_id",
+      "cardinality": "1:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loans",
+      "foreign_key": "customer_id",
+      "parent_table": "customers",
+      "parent_pk": "customer_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loans",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loan_repayments",
+      "foreign_key": "loan_id",
+      "parent_table": "loans",
+      "parent_pk": "loan_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "expenses",
+      "foreign_key": "branch_id",
+      "parent_table": "branches",
+      "parent_pk": "branch_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "expenses",
+      "foreign_key": "incurred_by_employee_id",
+      "parent_table": "employees",
+      "parent_pk": "employee_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "expenses",
+      "foreign_key": "approved_by_employee_id",
+      "parent_table": "employees",
+      "parent_pk": "employee_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    },
+    {
+      "child_table": "loan_outcomes",
+      "foreign_key": "loan_id",
+      "parent_table": "loans",
+      "parent_pk": "loan_id",
+      "cardinality": "N:1",
+      "enforced_by_db": false
+    }
+  ]
+}

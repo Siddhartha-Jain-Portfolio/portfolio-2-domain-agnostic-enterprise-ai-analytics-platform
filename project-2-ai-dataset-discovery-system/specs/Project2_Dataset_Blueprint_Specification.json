@@ -1,0 +1,940 @@
+{
+  "specification_identity": {
+    "document_name": "Dataset Blueprint Specification",
+    "project": "Project 2 — AI Dataset Discovery System",
+    "major_question": "Which enterprise data is required to answer the business problem?",
+    "deliverable_type": "Reusable Specification",
+    "specification_status": "FINAL — APPROVED FOR PORTFOLIO USE (Validated Specification)",
+    "specification_version": "2.2",
+    "contract_type": "machine_readable_blueprint_specification",
+    "companion_markdown": "Project2_Dataset_Blueprint_Specification.md",
+    "scope": {
+      "domain_agnostic": true,
+      "dataset_agnostic": true,
+      "requirement_agnostic": true
+    },
+    "canonical_instance_schema": "Project2_Dataset_Blueprint_Instance.schema.json",
+    "schema_version": "1.0"
+  },
+  "purpose": {
+    "definition": "The Dataset Blueprint Specification defines the reusable, domain-agnostic structure and governing rules for representing the enterprise data required to answer a validated business requirement.",
+    "role": "It governs how requirement-relevant tables, columns, Features, business entities, relationships, join paths, metadata references, quality and suitability evidence, recommendations, limitations and traceability are represented and handed from Project 2 to Project 3.",
+    "operating_inputs": [
+      "validated_business_requirement",
+      "dataset_id",
+      "approved_project_2_discovery_and_assessment_evidence"
+    ],
+    "hardcoding_prohibited": [
+      "domain",
+      "company",
+      "dataset",
+      "requirement"
+    ]
+  },
+  "portfolio_position": {
+    "sequence": [
+      "Enterprise Data Foundation",
+      "Project 1",
+      "Project 2",
+      "Project 3",
+      "Project 4",
+      "Project 5",
+      "Project 6"
+    ],
+    "project_2_flow": [
+      "MQ1 — Schema Discovery",
+      "MQ2 — Metadata Intelligence",
+      "MQ3 — Relationship Mapping",
+      "MQ4 — Data Quality Assessment",
+      "Final Project 2 Integration",
+      "Dataset Blueprint",
+      "Project 3"
+    ],
+    "integration_point": "The final Dataset Blueprint is constructed during the final Project 2 integration stage after the required MQ1–MQ4 evidence has been established."
+  },
+  "boundary": {
+    "does": [
+      "represent validated business requirement context",
+      "represent requirement coverage",
+      "identify required enterprise tables",
+      "identify required columns",
+      "represent business entities",
+      "represent requirement-relevant Features",
+      "represent semantic meaning",
+      "represent metadata references",
+      "represent relationships",
+      "represent explicit join paths",
+      "represent data quality and suitability evidence",
+      "represent recommended dataset composition",
+      "represent suggested analytical dataset",
+      "represent join strategy and join basis",
+      "represent dataset recommendations",
+      "preserve limitations and unresolved items",
+      "provide source traceability",
+      "provide Project 3 handoff information",
+      "provide validation and integrity status"
+    ],
+    "does_not": [
+      "define actual current enterprise tables",
+      "define actual current columns",
+      "define domain-specific Features",
+      "define domain-specific KPIs",
+      "perform analytical planning",
+      "define analytical methods",
+      "generate production analytical SQL",
+      "define Project 4 implementation logic",
+      "define Project 5 validation logic",
+      "define Project 6 orchestration logic",
+      "introduce speculative future requirements"
+    ]
+  },
+  "core_population_principle": {
+    "rule": "Every populated value in a Dataset Blueprint Instance must be supported by an approved upstream source, the validated business requirement, verified technical evidence, or verified quality evidence.",
+    "allowed_ai_role": [
+      "organize established information",
+      "connect established information",
+      "represent established information"
+    ],
+    "prohibited_ai_role": [
+      "invent information",
+      "invent tables",
+      "invent columns",
+      "invent Features",
+      "invent relationships",
+      "invent KPIs",
+      "invent business meaning",
+      "invent geographic mappings",
+      "invent quality results",
+      "invent requirement scope"
+    ]
+  },
+  "source_authority_model": [
+    {
+      "information_type": "project_identity_and_architecture",
+      "primary_authority": [
+        "Master Architectural Rulebook",
+        "Project 2 Master Blueprint"
+      ]
+    },
+    {
+      "information_type": "business_requirement",
+      "primary_authority": [
+        "Validated Project 1 Business Problem Blueprint"
+      ]
+    },
+    {
+      "information_type": "requirement_scope_kpis_business_entities",
+      "primary_authority": [
+        "Validated Project 1 requirement"
+      ]
+    },
+    {
+      "information_type": "requirement_constraints",
+      "primary_authority": [
+        "Validated Project 1 requirement"
+      ]
+    },
+    {
+      "information_type": "enterprise_business_rules",
+      "primary_authority": [
+        "Governed Business Rule Book"
+      ]
+    },
+    {
+      "information_type": "kpi_definitions_and_governed_kpi_rules",
+      "primary_authority": [
+        "Governed KPI Framework",
+        "Validated Project 1 references"
+      ]
+    },
+    {
+      "information_type": "technical_tables_and_columns",
+      "primary_authority": [
+        "MQ1",
+        "live technical metadata"
+      ]
+    },
+    {
+      "information_type": "data_types",
+      "primary_authority": [
+        "live technical metadata"
+      ]
+    },
+    {
+      "information_type": "feature_meaning_and_requirement_relevance",
+      "primary_authority": [
+        "MQ2 Feature Inventory",
+        "governed metadata"
+      ]
+    },
+    {
+      "information_type": "metadata_references",
+      "primary_authority": [
+        "MQ1",
+        "MQ2",
+        "governed metadata sources"
+      ]
+    },
+    {
+      "information_type": "relationships_and_join_paths",
+      "primary_authority": [
+        "MQ3 Join Map"
+      ]
+    },
+    {
+      "information_type": "explicit_join_statements",
+      "primary_authority": [
+        "MQ3 validated relationships"
+      ]
+    },
+    {
+      "information_type": "quality_evidence",
+      "primary_authority": [
+        "MQ4 Data Quality Report"
+      ]
+    },
+    {
+      "information_type": "dataset_suitability_and_recommendation",
+      "primary_authority": [
+        "MQ4 Dataset Recommendation"
+      ]
+    },
+    {
+      "information_type": "limitations",
+      "primary_authority": [
+        "MQ4",
+        "inherited unresolved upstream items"
+      ]
+    },
+    {
+      "information_type": "final_handoff",
+      "primary_authority": [
+        "integrated Project 2 evidence"
+      ]
+    }
+  ],
+  "project_2_output_contract": [
+    "Required Tables",
+    "Required Columns",
+    "Join Relationships",
+    "Business Entities",
+    "Recommended Features",
+    "Metadata References",
+    "Data Quality Summary",
+    "Suggested Analytical Dataset",
+    "Join Strategy",
+    "Dataset Recommendations",
+    "Limitations",
+    "Traceability",
+    "Validation and Handoff Status"
+  ],
+  "blueprint_sections": [
+    {
+      "section_id": 1,
+      "section_name": "Identity & Control",
+      "purpose": "Defines the identity, scope and control information for the Blueprint.",
+      "fields": [
+        "project",
+        "major_question",
+        "deliverable",
+        "dataset_id",
+        "blueprint_id",
+        "blueprint_version",
+        "status",
+        "requirement_scope"
+      ],
+      "rules": [
+        "dataset_id must identify the dataset being discovered",
+        "the specification must not hardcode a particular dataset",
+        "blueprint_id must uniquely identify the Blueprint Instance",
+        "version must identify the current Blueprint version",
+        "status must represent the actual lifecycle state",
+        "requirement_scope must reflect the validated Project 1 scope"
+      ]
+    },
+    {
+      "section_id": 2,
+      "section_name": "Business Requirement Context",
+      "purpose": "Represents the validated business context entering Project 2.",
+      "fields": [
+        "requirement_id",
+        "business_question",
+        "business_objective",
+        "kpis",
+        "business_entities",
+        "time_scope",
+        "business_scope",
+        "constraints",
+        "business_rules",
+        "stakeholders",
+        "assumptions",
+        "missing_information",
+        "clarification_requirements",
+        "expected_analytical_outcome",
+        "priority"
+      ],
+      "rules": [
+        "Project 2 must not rebuild or reinterpret the Project 1 requirement",
+        "requirement context must preserve approved Project 1 meaning",
+        "unresolved requirement scope must remain visible"
+      ]
+    },
+    {
+      "section_id": 3,
+      "section_name": "Requirement Coverage",
+      "purpose": "Shows how each validated requirement is supported by discovered and assessed enterprise data.",
+      "fields": [
+        "requirement_id",
+        "status",
+        "primary_features",
+        "supporting_features",
+        "required_tables",
+        "required_columns",
+        "required_relationships",
+        "kpi_links",
+        "business_rule_links",
+        "metadata_references",
+        "quality_status",
+        "limitations"
+      ],
+      "rules": [
+        "every in-scope requirement must be represented",
+        "requirement identity must be preserved",
+        "primary and supporting Features must follow approved MQ2 mapping",
+        "required relationships must follow MQ3",
+        "quality status must follow MQ4",
+        "limitations must remain visible",
+        "a Feature may support multiple requirements where established upstream evidence supports that use",
+        "a supporting Feature must not be promoted to primary without approved upstream evidence"
+      ]
+    },
+    {
+      "section_id": 4,
+      "section_name": "Required Enterprise Data",
+      "purpose": "Identifies enterprise tables and columns required to support validated requirements.",
+      "fields": [
+        "table_id",
+        "table_name",
+        "business_entity",
+        "table_role",
+        "requirements",
+        "required_columns",
+        "selection_reason",
+        "source_reference"
+      ],
+      "rules": [
+        "tables must originate from approved technical discovery",
+        "columns must originate from approved technical discovery",
+        "tables and columns must be requirement-relevant",
+        "the Blueprint must not become a copy of the entire enterprise schema",
+        "selection_reason must explain why the data is required",
+        "business entity meaning must be supported by approved semantic sources",
+        "no table or column may be invented"
+      ]
+    },
+    {
+      "section_id": 5,
+      "section_name": "Feature & Column Definition",
+      "purpose": "Represents requirement-relevant technical columns and their approved semantic interpretation.",
+      "fields": [
+        "feature_id",
+        "table_name",
+        "column_name",
+        "data_type",
+        "business_entity",
+        "business_meaning",
+        "semantic_role",
+        "requirement_links",
+        "requirement_relevance",
+        "kpi_links",
+        "business_rule_links",
+        "controlled_values",
+        "metadata_reference",
+        "semantic_status",
+        "notes_boundary",
+        "semantic_gaps"
+      ],
+      "rules": [
+        "technical identity must align with MQ1",
+        "semantic meaning must align with MQ2",
+        "data type must align with live technical metadata",
+        "Feature identity must align with MQ2",
+        "no unsupported Feature may be created",
+        "no analytical or calculated Feature may be introduced",
+        "no Feature meaning may be changed during Blueprint construction"
+      ],
+      "controlled_enums": {
+        "semantic_role": [
+          "IDENTIFIER",
+          "REFERENCE_ATTRIBUTE",
+          "MEASURE",
+          "DIMENSION",
+          "TIME_FIELD",
+          "STATUS_STATE"
+        ],
+        "semantic_status": [
+          "CONFIRMED",
+          "PROVISIONAL",
+          "UNRESOLVED",
+          "UNAVAILABLE"
+        ],
+        "requirement_relevance_level": [
+          "PRIMARY",
+          "SUPPORTING"
+        ]
+      }
+    },
+    {
+      "section_id": 6,
+      "section_name": "Relationship & Join Path Definition",
+      "purpose": "Represents approved relationships and explicit join paths required to connect selected enterprise data.",
+      "fields": [
+        "relationship_id",
+        "parent_table",
+        "parent_key",
+        "child_table",
+        "child_key",
+        "join_statement",
+        "cardinality",
+        "validation_status",
+        "requirement_links"
+      ],
+      "rules": [
+        "relationships must originate from MQ3",
+        "join statements must be explicit",
+        "join statements must match approved relationship definitions",
+        "cardinality must remain aligned with governed relationships",
+        "relationships must not be invented from similar column names",
+        "a governed relationship is not automatically included merely because it exists",
+        "included relationships must have a requirement-based reason",
+        "observed data behaviour must not redefine governed structural relationships"
+      ]
+    },
+    {
+      "section_id": 7,
+      "section_name": "Data Quality & Suitability",
+      "purpose": "Represents whether selected data can support the validated requirement based on actual quality evidence.",
+      "fields": [
+        "overall_quality_status",
+        "quality_findings",
+        "completeness_findings",
+        "uniqueness_findings",
+        "validity_findings",
+        "consistency_findings",
+        "relationship_quality",
+        "requirement_suitability"
+      ],
+      "rules": [
+        "quality statements must originate from MQ4 evidence",
+        "population and denominator must remain correct",
+        "quality findings must not be fabricated",
+        "structural relationship definitions remain governed by MQ3",
+        "observed relationship behaviour comes from MQ4",
+        "quality evidence must remain distinct from semantic meaning",
+        "unsupported overall quality labels must not be added"
+      ]
+    },
+    {
+      "section_id": 8,
+      "section_name": "Recommended Dataset Composition",
+      "purpose": "Defines recommended governed dataset composition for Project 3 based on Project 2 evidence.",
+      "fields": [
+        "recommended_base_tables",
+        "recommended_supporting_tables",
+        "recommended_features",
+        "required_relationships",
+        "required_scope",
+        "suggested_analytical_dataset",
+        "join_strategy",
+        "recommended_composition",
+        "dataset_recommendations"
+      ],
+      "rules": [
+        "recommended tables must be requirement-relevant",
+        "recommended Features must be approved",
+        "required relationships must be approved",
+        "recommendation must be supported by quality evidence",
+        "limitations must remain visible",
+        "unsupported data must not be introduced",
+        "suggested analytical dataset must describe governed data composition rather than analytical methodology",
+        "join strategy means the approved relationship/connectivity basis established through MQ3 for connecting selected Blueprint tables, including applicable join paths and explicit join statements",
+        "join strategy must not define analytical join order, analytical aggregation strategy, analytical grain-selection strategy, analytical optimization strategy, production analytical SQL, or the complete Project 3 analytical execution plan",
+        "recommendation must remain within Project 2 scope"
+      ]
+    },
+    {
+      "section_id": 9,
+      "section_name": "Limitations & Unresolved Items",
+      "purpose": "Preserves limitations affecting usability or completeness of the recommended dataset.",
+      "fields": [
+        "limitation_id",
+        "requirement_id",
+        "description",
+        "source",
+        "impact",
+        "status"
+      ],
+      "rules": [
+        "known limitations must not disappear during integration",
+        "unresolved items must not be silently resolved",
+        "AI-generated assumptions cannot be used to complete unresolved scope",
+        "a documented limitation may remain in a valid Blueprint when its impact is understood"
+      ]
+    },
+    {
+      "section_id": 10,
+      "section_name": "Traceability",
+      "purpose": "Provides backward traceability from Blueprint decisions to upstream Project 1 and Project 2 evidence.",
+      "fields": [
+        "requirement_id",
+        "project_1_reference",
+        "mq1_references",
+        "mq2_feature_references",
+        "mq3_relationship_references",
+        "mq4_quality_references",
+        "mq4_recommendation_references",
+        "blueprint_decision"
+      ],
+      "traceability_chain": [
+        "Project 1 Requirement",
+        "MQ1 Technical Discovery",
+        "MQ2 Feature Interpretation",
+        "MQ3 Relationship Mapping",
+        "MQ4 Quality / Suitability",
+        "Dataset Recommendation",
+        "Dataset Blueprint Decision"
+      ]
+    },
+    {
+      "section_id": 11,
+      "section_name": "Project 3 Handoff",
+      "purpose": "Defines the information Project 3 receives from Project 2.",
+      "fields": [
+        "handoff_status",
+        "data_available_for_planning",
+        "required_tables",
+        "required_columns",
+        "required_features",
+        "business_entities",
+        "metadata_references",
+        "required_relationships",
+        "join_strategy",
+        "quality_context",
+        "suggested_analytical_dataset",
+        "dataset_recommendations",
+        "limitations",
+        "project_3_boundary",
+        "traceability",
+        "validation_status"
+      ],
+      "rules": [
+        "Project 2 identifies required enterprise data",
+        "Project 2 identifies relevant Features",
+        "Project 2 identifies business entities represented in the requirement and enterprise data",
+        "Project 2 identifies metadata references supporting the discovery",
+        "Project 2 identifies approved relationships",
+        "Project 2 represents observed quality and suitability evidence",
+        "Project 2 preserves limitations",
+        "Project 3 determines how the governed data should be analytically planned"
+      ]
+    },
+    {
+      "section_id": 12,
+      "section_name": "Validation & Integrity Status",
+      "purpose": "Provides final validation state of the Blueprint.",
+      "fields": [
+        "requirement_coverage_status",
+        "table_integrity_status",
+        "feature_integrity_status",
+        "relationship_integrity_status",
+        "quality_evidence_status",
+        "recommendation_consistency_status",
+        "limitation_preservation_status",
+        "traceability_status",
+        "upstream_parity_status",
+        "md_json_parity_status",
+        "machine_contract_validation_status",
+        "boundary_check_status",
+        "handoff_readiness_status",
+        "overall_validation_status"
+      ]
+    }
+  ],
+  "validation_framework": {
+    "layers": [
+      "Requirement Coverage",
+      "Technical Table & Column Integrity",
+      "Feature Integrity",
+      "Relationship & Join Integrity",
+      "Data Quality Evidence Integrity",
+      "Recommendation Consistency",
+      "Limitation Preservation",
+      "Traceability",
+      "Upstream Parity",
+      "MD/JSON Semantic Parity",
+      "Structured Machine Contract Validation",
+      "Boundary & Forward-Leakage Check",
+      "Project 3 Handoff Readiness"
+    ]
+  },
+  "validation_rules": {
+    "requirement_coverage": {
+      "checks": [
+        "every in-scope requirement is represented",
+        "requirement identity is preserved",
+        "business question is preserved",
+        "business objective is preserved",
+        "KPI references are preserved",
+        "business entities are preserved",
+        "business scope is preserved",
+        "constraints are preserved",
+        "relevant Features are linked",
+        "required tables are supported",
+        "required columns are supported",
+        "required relationships are supported where applicable",
+        "quality/suitability status is supported",
+        "limitations remain visible"
+      ],
+      "pass_condition": "Every in-scope requirement has a traceable representation and no approved requirement element has been silently removed, changed or replaced."
+    },
+    "technical_integrity": {
+      "checks": [
+        "table names match technical discovery",
+        "column names match technical discovery",
+        "data types match technical metadata",
+        "columns belong to stated tables",
+        "tables belong to supplied dataset",
+        "no table has been invented",
+        "no column has been invented",
+        "requirement relevance is established"
+      ],
+      "pass_condition": "Every included table and column can be traced to the approved technical discovery basis and has a documented reason for inclusion."
+    },
+    "feature_integrity": {
+      "checks": [
+        "Feature IDs are valid",
+        "table associations are correct",
+        "column associations are correct",
+        "business meanings match MQ2",
+        "semantic roles are preserved",
+        "requirement links match MQ2",
+        "KPI links match approved upstream mappings",
+        "business-rule references remain aligned",
+        "no unsupported Features are introduced",
+        "no analytical or derived Features are introduced"
+      ],
+      "pass_condition": "Feature IDs, meanings, technical references and requirement relationships match the approved MQ2 semantic basis."
+    },
+    "relationship_integrity": {
+      "checks": [
+        "relationship ID exists",
+        "parent table exists",
+        "parent key exists",
+        "child table exists",
+        "child key exists",
+        "join statement matches MQ3",
+        "cardinality matches MQ3",
+        "validation status is preserved",
+        "requirement linkage is correct"
+      ],
+      "pass_condition": "Every Blueprint relationship is traceable to MQ3 and its join statement is consistent with the approved Join Map."
+    },
+    "quality_evidence_integrity": {
+      "checks": [
+        "quality findings originate from executed checks",
+        "population and denominator are correct",
+        "completeness findings are correctly represented",
+        "uniqueness findings are correctly represented where assessed",
+        "validity findings are supported",
+        "consistency findings are supported",
+        "relationship-quality findings correspond to assessed paths",
+        "requirement suitability reflects actual evidence",
+        "known quality limitations remain visible"
+      ],
+      "pass_condition": "Every material quality statement can be traced to MQ4 evidence and is represented within its correct requirement and population context."
+    },
+    "recommendation_consistency": {
+      "checks": [
+        "recommended tables are requirement-relevant",
+        "recommended Features are approved",
+        "required relationships are approved",
+        "recommendation is supported by quality evidence",
+        "suggested analytical dataset is supported by requirement and discovered data",
+        "join strategy is supported by MQ3",
+        "limitations remain visible",
+        "unsupported data is not introduced",
+        "recommendation remains within Project 2 scope"
+      ],
+      "pass_condition": "Every recommendation can be explained through requirement + Feature + relationship + quality evidence."
+    },
+    "limitation_preservation": {
+      "checks": [
+        "every known unresolved item remains represented",
+        "limitation identity is preserved",
+        "affected requirement is preserved where applicable",
+        "source is preserved",
+        "impact is represented",
+        "status is represented",
+        "no unsupported assumption has been used to remove the limitation"
+      ],
+      "pass_condition": "No known unresolved requirement, semantic, technical, relationship or quality limitation has disappeared during integration."
+    },
+    "traceability": {
+      "required_chain": [
+        "Project 1",
+        "MQ1",
+        "MQ2",
+        "MQ3",
+        "MQ4",
+        "Dataset Recommendation",
+        "Dataset Blueprint"
+      ],
+      "pass_condition": "A reviewer can select a material Blueprint element and identify the upstream basis from which it was derived."
+    },
+    "upstream_parity": {
+      "checks": [
+        "naming drift",
+        "ID drift",
+        "column drift",
+        "data-type drift",
+        "semantic drift",
+        "relationship drift",
+        "KPI-reference drift",
+        "requirement-link drift",
+        "limitation drift",
+        "unsupported additions",
+        "removal of required upstream information"
+      ],
+      "pass_condition": "Zero unexplained upstream drift."
+    },
+    "md_json_semantic_parity": {
+      "compared_elements": [
+        "identity",
+        "dataset",
+        "requirement scope",
+        "requirements",
+        "tables",
+        "columns",
+        "business entities",
+        "Features",
+        "metadata references",
+        "relationships",
+        "join strategy",
+        "quality findings",
+        "suggested analytical dataset",
+        "recommendations",
+        "limitations",
+        "traceability",
+        "handoff information",
+        "validation status"
+      ],
+      "rule": "Markdown and JSON are two representations of the same Blueprint. Substantive governed meaning must not differ.",
+      "pass_condition": "md_json_parity_status = PASS"
+    },
+    "structured_machine_contract": {
+      "contract_type": "machine_readable_blueprint_specification",
+      "description": "The JSON representation is the machine-readable Dataset Blueprint Specification contract. It is not a populated Dataset Blueprint Instance and is not a JSON Schema definition.",
+      "checks": [
+        "valid JSON syntax",
+        "stable field names",
+        "consistent object structure",
+        "required fields are represented",
+        "expected object types are used",
+        "referenced IDs exist where required",
+        "no duplicate identifiers exist where uniqueness is required",
+        "references do not point to nonexistent Blueprint objects",
+        "approved validation status values are used",
+        "JSON meaning matches Markdown"
+      ],
+      "pass_condition": "The JSON is structurally valid, internally referentially consistent and semantically aligned with the Markdown representation."
+    },
+    "domain_agnostic_validation": {
+      "specification_must_not_contain": [
+        "company-specific table names",
+        "requirement-specific IDs",
+        "domain-specific Features",
+        "domain-specific KPIs",
+        "domain-specific relationship IDs",
+        "company-specific assumptions",
+        "fixed schema assumptions"
+      ],
+      "pass_condition": "The Specification can be reused for another dataset, company, business domain or requirement without changing its governing structure."
+    },
+    "boundary_validation": {
+      "prohibited_content": [
+        "analytical methodology",
+        "statistical methodology",
+        "final aggregation logic",
+        "predictive model design",
+        "production analytical SQL",
+        "Project 4 implementation logic",
+        "Project 5 validation logic",
+        "Project 6 orchestration logic",
+        "speculative future requirements"
+      ],
+      "allowed_handoff_content": [
+        "suggested analytical dataset",
+        "approved join strategy",
+        "data availability",
+        "quality context",
+        "dataset recommendations",
+        "limitations"
+      ],
+      "pass_condition": "The Blueprint remains a Project 2 data-discovery and handoff artifact."
+    },
+    "handoff_readiness": {
+      "required_content": [
+        "required tables",
+        "required columns",
+        "business entities",
+        "recommended Features",
+        "metadata references",
+        "approved relationships",
+        "explicit join statements",
+        "join strategy",
+        "data quality summary",
+        "suggested analytical dataset",
+        "dataset recommendations",
+        "limitations",
+        "traceability",
+        "validation status"
+      ],
+      "pass_condition": "Project 3 can begin analytical planning from the Blueprint without reconstructing Project 2 discovery, semantic interpretation, relationship mapping or quality assessment."
+    }
+  },
+  "validation_status_model": {
+    "PASS": "Required evidence is present, aligned and validated.",
+    "PASS_WITH_LIMITATION": "The Blueprint is internally valid, but an approved unresolved limitation remains and affects a requirement.",
+    "BLOCKED": "A required source, definition, relationship, quality evidence or structural element is missing, contradictory or cannot be validated.",
+    "NOT_APPLICABLE": "The validation category genuinely does not apply."
+  },
+  "specification_validation": {
+    "purpose": "Validates the reusable Dataset Blueprint Specification itself.",
+    "checks": [
+      "structural completeness",
+      "internal consistency",
+      "domain agnosticism",
+      "dataset agnosticism",
+      "requirement agnosticism",
+      "alignment with Project 2 output contract",
+      "alignment with Project 2 architecture",
+      "explicit source authority",
+      "explicit validation rules",
+      "explicit machine-readable contract behaviour",
+      "explicit Project 2 to Project 3 boundary"
+    ]
+  },
+  "instance_validation": {
+    "purpose": "Validates a populated Dataset Blueprint Instance against the Dataset Blueprint Specification.",
+    "checks": [
+      "alignment with validated Project 1 requirement",
+      "alignment with MQ1 technical discovery",
+      "alignment with MQ2 semantic Feature evidence",
+      "alignment with MQ3 relationship evidence",
+      "alignment with MQ4 quality and recommendation evidence",
+      "limitation preservation",
+      "traceability",
+      "MD/JSON parity",
+      "upstream parity",
+      "Project 2 scope compliance",
+      "Project 3 handoff readiness"
+    ]
+  },
+  "overall_acceptance_rule": {
+    "ready_status": "READY_FOR_PROJECT_3",
+    "required_conditions": {
+      "requirement_coverage_status": [
+        "PASS",
+        "PASS_WITH_LIMITATION"
+      ],
+      "table_integrity_status": [
+        "PASS"
+      ],
+      "feature_integrity_status": [
+        "PASS"
+      ],
+      "relationship_integrity_status": [
+        "PASS"
+      ],
+      "quality_evidence_status": [
+        "PASS"
+      ],
+      "recommendation_consistency_status": [
+        "PASS"
+      ],
+      "limitation_preservation_status": [
+        "PASS"
+      ],
+      "traceability_status": [
+        "PASS"
+      ],
+      "md_json_parity_status": [
+        "PASS"
+      ],
+      "upstream_parity_status": [
+        "PASS"
+      ],
+      "boundary_check_status": [
+        "PASS"
+      ],
+      "handoff_readiness_status": [
+        "PASS"
+      ]
+    },
+    "blocking_rule": "A missing or contradictory authoritative source is a BLOCKED condition.",
+    "limitation_rule": "A documented and properly handled limitation does not automatically invalidate the Blueprint."
+  },
+  "final_validation_sequence": [
+    "Validate Project 1 requirement coverage",
+    "Validate MQ1 tables, columns and technical references",
+    "Validate MQ2 Features, meanings and requirement mappings",
+    "Validate MQ3 relationships, keys, cardinality and join statements",
+    "Validate MQ4 quality evidence, suitability and recommendations",
+    "Validate known limitations and unresolved items",
+    "Run complete upstream parity audit",
+    "Run MD/JSON semantic parity audit",
+    "Run structured JSON contract and referential-integrity validation",
+    "Confirm Specification and Instance separation",
+    "Run Project 2 boundary and forward-leakage check",
+    "Run Project 3 handoff completeness check",
+    "Assign section-level validation statuses",
+    "Assign overall validation status",
+    "Mark the Blueprint READY_FOR_PROJECT_3 only when acceptance conditions are satisfied"
+  ],
+  "validation_question": "Does this Blueprint faithfully represent the enterprise data required for the validated business requirement, using only established Project 2 evidence, while preserving technical, semantic, relational, quality and requirement continuity, and can it be handed to Project 3 without reconstruction?",
+  "specification_to_instance_rule": {
+    "specification": "Dataset Blueprint Specification",
+    "instance": "Dataset Blueprint Instance",
+    "specification_defines": [
+      "what fields exist",
+      "what each field means",
+      "where values come from",
+      "how values are validated",
+      "what cannot be populated",
+      "how traceability is maintained",
+      "how final handoff is accepted"
+    ],
+    "instance_provides": [
+      "actual dataset",
+      "actual requirements",
+      "actual tables",
+      "actual columns",
+      "actual business entities",
+      "actual Features",
+      "actual metadata references",
+      "actual relationships",
+      "actual join strategy",
+      "actual quality evidence",
+      "actual suggested analytical dataset",
+      "actual recommendation",
+      "actual limitations",
+      "actual traceability",
+      "actual validation status"
+    ]
+  },
+  "handoff_boundary": {
+    "project_2_statement": "Here is the enterprise data required, the relevant Features, the business entities, the metadata basis, the approved relationships, the observed quality/suitability evidence, the supported dataset composition, the approved join basis, the remaining limitations and the recommendation.",
+    "project_3_statement": "Use this governed data foundation to perform analytical planning.",
+    "boundary_rule": "The Dataset Blueprint must not cross the Project 2 to Project 3 responsibility boundary."
+  }
+}

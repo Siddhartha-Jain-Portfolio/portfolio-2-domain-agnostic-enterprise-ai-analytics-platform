@@ -1,0 +1,949 @@
+{
+  "specification_identity": {
+    "specification_name": "Analytical Execution Blueprint Specification",
+    "specification_version": "2.1",
+    "specification_status": "FINAL — APPROVED FOR PORTFOLIO USE",
+    "artifact_type": "Reusable Specification",
+    "companion_markdown": "Project3_Analytical_Execution_Blueprint_Specification_Markdown.md",
+    "scope": "Domain-agnostic, dataset-agnostic and business-problem-agnostic",
+    "current_case_dependency": false,
+    "canonical_instance_schema": "Project3_Analytical_Execution_Blueprint_Instance.schema.json",
+    "schema_version": "1.0"
+  },
+  "purpose": {
+    "definition": "Defines the reusable structure and governing rules for representing an analytical execution plan.",
+    "purpose": [
+      "Define reusable Blueprint objects and fields.",
+      "Define field meanings.",
+      "Define population rules.",
+      "Define required and optional fields.",
+      "Define constraints.",
+      "Define validation expectations.",
+      "Define traceability expectations.",
+      "Define handoff requirements."
+    ],
+    "current_case_values_allowed": false
+  },
+  "position_in_project_and_portfolio": {
+    "project": "Project 3 — AI Analytical Planning System",
+    "major_question": "MQ5 — Reusable Planning Framework + Project Integration",
+    "upstream_flow": [
+      "P1 Business Requirement",
+      "P2 Dataset Blueprint",
+      "MQ1 Analytical Strategy",
+      "MQ2 KPI Planning",
+      "MQ3 Metric & Dimension Planning",
+      "MQ4 Workflow Planning"
+    ],
+    "downstream_flow": [
+      "Analytical Execution Blueprint",
+      "Project 4 SQL Workflow Generator"
+    ],
+    "role": "Reusable contract for the Analytical Execution Blueprint."
+  },
+  "specification_boundary": {
+    "does": [
+      "Define reusable analytical planning structures.",
+      "Define requirements representation.",
+      "Define analytical objectives.",
+      "Define KPI representation.",
+      "Define metrics and dimensions.",
+      "Define analytical grain.",
+      "Define aggregation and grouping.",
+      "Define filters and comparisons.",
+      "Define business rules.",
+      "Define data foundations and dependencies.",
+      "Define SQL planning strategy.",
+      "Define workflow, decisions, branches and outcomes.",
+      "Define outputs.",
+      "Define traceability.",
+      "Define limitations and controlled exceptions.",
+      "Define validation.",
+      "Define handoff."
+    ],
+    "does_not": [
+      "Contain current-case business requirements.",
+      "Contain current-case KPI values.",
+      "Contain current-case metrics or dimensions.",
+      "Define a specific enterprise dataset.",
+      "Define domain-specific entities.",
+      "Rediscover schema.",
+      "Create unsupported relationships.",
+      "Invent business rules.",
+      "Resolve upstream limitations without authority.",
+      "Generate executable SQL.",
+      "Execute production analysis.",
+      "Produce Project 5 findings.",
+      "Perform Project 6 orchestration."
+    ]
+  },
+  "core_specification_principles": {
+    "reusability": "The Specification must be reusable across different business requirements, datasets and business domains within the analytical planning scope.",
+    "domain_agnostic": true,
+    "dataset_agnostic": true,
+    "business_problem_agnostic": true,
+    "current_case_values": "Current-case values belong in the Instance, not in the Specification.",
+    "source_grounding": "Instance values must be populated only from approved upstream sources.",
+    "meaning_preservation": "Approved upstream meaning must not be changed during Blueprint construction.",
+    "traceability": "Important Blueprint elements must remain traceable to their authoritative source.",
+    "limitation_preservation": "Known upstream limitations must be represented rather than silently resolved.",
+    "sql_boundary": "Project 3 contains planning logic only and does not contain executable SQL."
+  },
+  "blueprint_identity_and_state_object": {
+    "object_name": "blueprint_identity_and_state",
+    "fields": {
+      "blueprint_id": {
+        "required": true,
+        "meaning": "Stable identifier for the Blueprint.",
+        "population_rule": "Populate with a stable Blueprint identifier.",
+        "constraint": "Must uniquely identify the Blueprint."
+      },
+      "project_id": {
+        "required": true,
+        "meaning": "Identifier of the Project containing the Blueprint.",
+        "population_rule": "Populate from the applicable Project context.",
+        "constraint": "Must identify the applicable Project."
+      },
+      "major_question_id": {
+        "required": true,
+        "meaning": "Identifier of the Major Question producing the Blueprint.",
+        "population_rule": "Populate from the applicable Major Question.",
+        "constraint": "Must identify the applicable MQ."
+      },
+      "version": {
+        "required": true,
+        "meaning": "Blueprint version identifier.",
+        "population_rule": "Populate according to the controlled artifact version.",
+        "constraint": "Must represent the controlled Blueprint version."
+      },
+      "status": {
+        "required": true,
+        "meaning": "Current controlled state of the Blueprint.",
+        "population_rule": "Populate from the approved lifecycle state.",
+        "constraint": "Must not falsely represent an unvalidated Blueprint as final."
+      },
+      "scope": {
+        "required": true,
+        "meaning": "Scope covered by the Blueprint.",
+        "population_rule": "Populate from the approved requirement and planning scope.",
+        "constraint": "Must not expand beyond approved scope."
+      },
+      "created_at": {
+        "required": false,
+        "metadata": true,
+        "meaning": "Creation timestamp where lifecycle tracking is required.",
+        "population_rule": "Populate only where lifecycle tracking requires it."
+      },
+      "updated_at": {
+        "required": false,
+        "metadata": true,
+        "meaning": "Last update timestamp where lifecycle tracking is required.",
+        "population_rule": "Populate only where lifecycle tracking requires it."
+      },
+      "information_state": {
+        "required": false,
+        "metadata": true,
+        "meaning": "Applicable information or planning state where used.",
+        "population_rule": "Preserve the applicable approved state where used."
+      },
+      "source": {
+        "required": false,
+        "meaning": "Source reference supporting the Blueprint identity or state.",
+        "population_rule": "Populate where source traceability is applicable."
+      }
+    }
+  },
+  "requirement_object": {
+    "object_name": "requirement",
+    "fields": {
+      "requirement_id": {
+        "required": true,
+        "meaning": "Stable identifier for the business requirement.",
+        "population_rule": "Populate from the authoritative business requirement source.",
+        "constraint": "Do not invent or alter the requirement identifier."
+      },
+      "requirement_text": {
+        "required": true,
+        "meaning": "Approved business requirement wording.",
+        "population_rule": "Populate with the approved requirement wording.",
+        "constraint": "Do not rewrite the requirement to improve or simplify the Blueprint."
+      },
+      "scope": {
+        "required": true,
+        "meaning": "Approved scope of the business requirement.",
+        "population_rule": "Populate from the authoritative requirement source.",
+        "constraint": "Do not expand or narrow approved scope without authority."
+      },
+      "constraints": {
+        "required": false,
+        "meaning": "Approved constraints associated with the requirement.",
+        "population_rule": "Populate from approved upstream sources."
+      },
+      "source_reference": {
+        "required": true,
+        "meaning": "Reference to the authoritative source of the requirement.",
+        "population_rule": "Populate from the approved source.",
+        "constraint": "Must provide traceability to the requirement authority."
+      },
+      "requirement_state": {
+        "required": false,
+        "meaning": "Current information or state of the requirement.",
+        "population_rule": "Preserve applicable upstream state."
+      },
+      "traceability": {
+        "required": true,
+        "meaning": "Downstream mapping reference connecting the requirement to downstream planning.",
+        "population_rule": "Connect the requirement to downstream planning objects."
+      }
+    },
+    "constraints": [
+      "Do not add new requirements.",
+      "Do not change approved requirement meaning.",
+      "Do not add unsupported analytical objectives or KPIs."
+    ]
+  },
+  "analytical_planning_objects": {
+    "objective": {
+      "fields": {
+        "objective_id": {
+          "required": true,
+          "meaning": "Stable identifier for the analytical objective.",
+          "population_rule": "Populate from the approved analytical strategy."
+        },
+        "objective_text": {
+          "required": true,
+          "meaning": "Analytical objective.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "analytical_approach": {
+          "required": true,
+          "meaning": "Approved analytical approach or classification.",
+          "population_rule": "Populate from MQ1 where established."
+        },
+        "requirement_reference": {
+          "required": true,
+          "meaning": "Reference to the requirement addressed by the objective.",
+          "population_rule": "Link to the applicable requirement object."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the analytical objective.",
+          "population_rule": "Populate from the approved MQ1 source."
+        }
+      }
+    },
+    "kpi": {
+      "fields": [
+        "kpi_id",
+        "kpi_name",
+        "kpi_definition",
+        "kpi_formula",
+        "population",
+        "measurement_period",
+        "comparison_reference",
+        "measurement_grain",
+        "comparison",
+        "business_rule_reference",
+        "source_reference"
+      ],
+      "constraints": [
+        "Every requested KPI must retain an explicit mathematical formulation.",
+        "Do not invent a KPI.",
+        "Do not change the approved KPI meaning or formula.",
+        "Do not change approved comparison or benchmark treatment."
+      ]
+    },
+    "metric": {
+      "fields": {
+        "metric_id": {
+          "required": true,
+          "meaning": "Stable identifier for the analytical metric.",
+          "population_rule": "Populate from approved MQ3 planning."
+        },
+        "metric_name": {
+          "required": true,
+          "meaning": "Name of the analytical metric.",
+          "population_rule": "Populate from approved MQ3 planning."
+        },
+        "metric_definition": {
+          "required": true,
+          "meaning": "Meaning of the analytical metric.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the metric.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not create unsupported metrics.",
+        "Preserve approved metric meaning."
+      ]
+    },
+    "dimension": {
+      "fields": {
+        "dimension_id": {
+          "required": true,
+          "meaning": "Stable identifier for the analytical dimension.",
+          "population_rule": "Populate from approved MQ3 planning."
+        },
+        "dimension_name": {
+          "required": true,
+          "meaning": "Name of the analytical dimension.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "dimension_definition": {
+          "required": true,
+          "meaning": "Meaning of the analytical dimension.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "grouping_role": {
+          "required": false,
+          "meaning": "Role in grouping where applicable.",
+          "population_rule": "Preserve approved grouping role."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the dimension.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not add unsupported dimensions.",
+        "Preserve approved dimension meaning."
+      ]
+    },
+    "analytical_grain": {
+      "fields": {
+        "grain_id": {
+          "required": true,
+          "meaning": "Stable identifier for the analytical grain definition.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "grain_definition": {
+          "required": true,
+          "meaning": "Level of detail at which the analytical calculation is performed.",
+          "population_rule": "Populate from MQ3."
+        },
+        "grain_basis": {
+          "required": true,
+          "meaning": "Basis supporting the selected grain.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the grain.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Analytical grain must be explicitly declared where required.",
+        "Do not change approved grain during downstream construction."
+      ]
+    },
+    "aggregation": {
+      "fields": {
+        "aggregation_id": {
+          "required": true,
+          "meaning": "Stable identifier for aggregation logic.",
+          "population_rule": "Populate from approved MQ3 planning."
+        },
+        "aggregation_method": {
+          "required": true,
+          "meaning": "Approved aggregation method.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "metric_reference": {
+          "required": true,
+          "meaning": "Metric to which the aggregation applies.",
+          "population_rule": "Reference the applicable metric."
+        },
+        "grain_reference": {
+          "required": false,
+          "meaning": "Grain at which aggregation applies.",
+          "population_rule": "Reference the applicable analytical grain."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the aggregation.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not introduce unsupported aggregation methods."
+      ]
+    },
+    "grouping": {
+      "fields": {
+        "grouping_id": {
+          "required": true,
+          "meaning": "Stable identifier for grouping logic.",
+          "population_rule": "Populate from approved MQ3 planning."
+        },
+        "grouping_keys": {
+          "required": false,
+          "meaning": "Approved dimensions or keys used to group the analysis.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "grouping_dimension": {
+          "required": false,
+          "meaning": "Dimension used for grouping.",
+          "population_rule": "Reference an approved Dimension where applicable."
+        },
+        "grouping_basis": {
+          "required": false,
+          "meaning": "Basis of grouping.",
+          "population_rule": "Preserve approved grouping basis."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting grouping logic.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not add unsupported grouping keys."
+      ]
+    },
+    "filter": {
+      "fields": {
+        "filter_id": {
+          "required": true,
+          "meaning": "Stable identifier for the analytical filter.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "filter_definition": {
+          "required": true,
+          "meaning": "Approved filtering condition.",
+          "population_rule": "Populate from MQ3 and approved requirement scope."
+        },
+        "filter_basis": {
+          "required": false,
+          "meaning": "Reason or analytical basis for the filter.",
+          "population_rule": "Populate where established by approved planning."
+        },
+        "applicability": {
+          "required": false,
+          "meaning": "Requirement or analytical context where the filter applies.",
+          "population_rule": "Preserve approved applicability."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the filter.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not introduce unsupported filters.",
+        "Preserve approved requirement scope."
+      ]
+    },
+    "comparison": {
+      "fields": {
+        "comparison_id": {
+          "required": true,
+          "meaning": "Stable identifier for comparison logic.",
+          "population_rule": "Populate where comparison is required."
+        },
+        "comparison_type": {
+          "required": true,
+          "meaning": "Approved type of comparison.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "comparison_basis": {
+          "required": true,
+          "meaning": "Approved basis for the comparison.",
+          "population_rule": "Populate from approved planning."
+        },
+        "comparison_measure": {
+          "required": false,
+          "meaning": "Measure used for comparison.",
+          "population_rule": "Reference an approved KPI or Metric where applicable."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting comparison treatment.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Do not invent unresolved comparison treatment.",
+        "Preserve approved comparison meaning."
+      ]
+    },
+    "sql_planning_strategy": {
+      "fields": {
+        "sql_planning_strategy_id": {
+          "required": true,
+          "meaning": "Stable identifier for the SQL planning strategy.",
+          "population_rule": "Populate from approved MQ3 SQL planning strategy."
+        },
+        "planning_strategy": {
+          "required": false,
+          "meaning": "Approved analytical SQL planning logic.",
+          "population_rule": "Populate from the approved SQL Planning Document."
+        },
+        "analytical_execution_approach": {
+          "required": false,
+          "meaning": "Approved logical approach for translating the analytical plan into downstream SQL execution.",
+          "population_rule": "Populate from approved planning logic."
+        },
+        "dependency_reference": {
+          "required": false,
+          "meaning": "Reference to analytical data dependencies required by the planning strategy.",
+          "population_rule": "Populate from approved dependencies."
+        },
+        "workflow_reference": {
+          "required": false,
+          "meaning": "Reference to the analytical workflow supported by the planning strategy.",
+          "population_rule": "Populate from approved workflow planning."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the SQL planning strategy.",
+          "population_rule": "Populate from the approved SQL Planning Document or approved MQ3 source."
+        }
+      },
+      "constraints": [
+        "The SQL Planning Strategy is planning logic only.",
+        "It must not contain executable SQL.",
+        "It must not generate SQL syntax.",
+        "It must not introduce unsupported dependencies.",
+        "It must remain aligned with the approved analytical structure and workflow.",
+        "Project 4 converts the approved planning strategy into executable SQL workflows."
+      ]
+    }
+  },
+  "business_rule_object": {
+    "object_name": "business_rule",
+    "fields": {
+      "business_rule_id": {
+        "required": true,
+        "meaning": "Stable identifier for the business rule.",
+        "population_rule": "Populate from the authoritative Business Rule source."
+      },
+      "rule_name": {
+        "required": true,
+        "meaning": "Name of the approved business rule.",
+        "population_rule": "Populate from the authoritative source."
+      },
+      "rule_definition": {
+        "required": true,
+        "meaning": "Approved business rule definition.",
+        "population_rule": "Populate from the authoritative source."
+      },
+      "rule_condition": {
+        "required": false,
+        "meaning": "Approved condition under which the rule applies.",
+        "population_rule": "Populate where defined by the authoritative source."
+      },
+      "rule_outcome": {
+        "required": false,
+        "meaning": "Approved outcome of the rule.",
+        "population_rule": "Populate where defined by the authoritative source."
+      },
+      "applicability": {
+        "required": false,
+        "meaning": "Context in which the rule applies.",
+        "population_rule": "Preserve approved applicability."
+      },
+      "source_reference": {
+        "required": true,
+        "meaning": "Authoritative source of the business rule.",
+        "population_rule": "Populate from the Business Rule source."
+      }
+    },
+    "constraints": [
+      "Business rules must come from approved authoritative sources.",
+      "Do not invent business rules.",
+      "Do not alter approved rule meaning."
+    ]
+  },
+  "data_foundation_and_dependency_objects": {
+    "data_foundation": {
+      "fields": {
+        "data_foundation_id": {
+          "required": true,
+          "meaning": "Stable identifier for the approved data foundation reference.",
+          "population_rule": "Populate from the approved Project 2 Dataset Blueprint."
+        },
+        "dataset_reference": {
+          "required": true,
+          "meaning": "Reference to the approved dataset or data foundation.",
+          "population_rule": "Populate from approved P2 sources."
+        },
+        "entity_reference": {
+          "required": false,
+          "meaning": "Reference to an approved enterprise entity where required.",
+          "population_rule": "Populate from the approved Dataset Blueprint."
+        },
+        "attribute_reference": {
+          "required": false,
+          "meaning": "Reference to an approved attribute or feature where required.",
+          "population_rule": "Populate from the approved Dataset Blueprint."
+        },
+        "feature_reference": {
+          "required": false,
+          "meaning": "Approved Feature reference.",
+          "population_rule": "Use an approved Project 2 Feature where applicable."
+        },
+        "relationship_reference": {
+          "required": false,
+          "meaning": "Reference to an approved relationship where required.",
+          "population_rule": "Populate from the approved Join Map or Dataset Blueprint."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the data foundation.",
+          "population_rule": "Populate from approved P2 sources."
+        }
+      },
+      "constraints": [
+        "Use approved Project 2 data foundation.",
+        "Do not perform schema rediscovery.",
+        "Do not invent entities, attributes, features or relationships."
+      ]
+    },
+    "dependency": {
+      "fields": {
+        "dependency_id": {
+          "required": true,
+          "meaning": "Stable identifier for an analytical dependency.",
+          "population_rule": "Populate from approved planning."
+        },
+        "dependency_type": {
+          "required": true,
+          "meaning": "Type of dependency required by the analytical plan.",
+          "population_rule": "Populate from approved planning."
+        },
+        "dependency_reference": {
+          "required": true,
+          "meaning": "Reference to the object or source on which the dependency relies.",
+          "population_rule": "Populate from approved upstream planning."
+        },
+        "source_object": {
+          "required": true,
+          "meaning": "Object that provides the dependency.",
+          "population_rule": "Reference an approved object."
+        },
+        "target_object": {
+          "required": true,
+          "meaning": "Object requiring the dependency.",
+          "population_rule": "Reference an approved object."
+        },
+        "dependency_description": {
+          "required": true,
+          "meaning": "Meaning of the dependency.",
+          "population_rule": "Describe only the approved dependency."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the dependency.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Dependencies must be grounded in approved upstream information.",
+        "Do not create unsupported dependencies."
+      ]
+    }
+  },
+  "workflow_decision_output_objects": {
+    "workflow": {
+      "fields": [
+        "workflow_id",
+        "workflow_step_id",
+        "sequence",
+        "step_description",
+        "dependency_reference",
+        "input_reference",
+        "output_reference",
+        "source_reference"
+      ],
+      "constraints": [
+        "Preserve approved workflow sequence.",
+        "Do not redesign workflow logic during Blueprint construction."
+      ]
+    },
+    "decision": {
+      "fields": {
+        "decision_id": {
+          "required": true,
+          "meaning": "Stable identifier for a workflow decision.",
+          "population_rule": "Populate from approved MQ4 decision logic."
+        },
+        "decision_condition": {
+          "required": true,
+          "meaning": "Condition that controls the decision.",
+          "population_rule": "Populate from approved decision logic."
+        },
+        "decision_basis": {
+          "required": true,
+          "meaning": "Approved analytical or business basis for the decision.",
+          "population_rule": "Populate from approved planning."
+        },
+        "decision_point": {
+          "required": true,
+          "meaning": "Meaning of the decision.",
+          "population_rule": "Preserve approved decision logic."
+        },
+        "workflow_reference": {
+          "required": false,
+          "meaning": "Workflow context of the decision.",
+          "population_rule": "Reference the applicable Workflow."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the decision.",
+          "population_rule": "Populate from approved MQ4 sources."
+        }
+      },
+      "constraints": [
+        "Do not invent decision logic.",
+        "Preserve approved decision meaning."
+      ]
+    },
+    "branch_outcome": {
+      "fields": {
+        "branch_id": {
+          "required": true,
+          "meaning": "Stable identifier for a workflow branch.",
+          "population_rule": "Populate from approved MQ4 planning."
+        },
+        "branch_condition": {
+          "required": true,
+          "meaning": "Condition determining the branch.",
+          "population_rule": "Populate from approved decision logic."
+        },
+        "decision_reference": {
+          "required": true,
+          "meaning": "Decision to which the branch belongs.",
+          "population_rule": "Reference the approved Decision."
+        },
+        "condition_result": {
+          "required": true,
+          "meaning": "Result of the decision condition.",
+          "population_rule": "Preserve the approved condition result."
+        },
+        "outcome": {
+          "required": true,
+          "meaning": "Approved outcome associated with the branch.",
+          "population_rule": "Populate from approved workflow planning."
+        },
+        "next_step_reference": {
+          "required": false,
+          "meaning": "Next workflow step where applicable.",
+          "population_rule": "Reference the applicable approved workflow step."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the branch and outcome.",
+          "population_rule": "Populate from approved MQ4 sources."
+        }
+      },
+      "constraints": [
+        "Do not add unsupported branches.",
+        "Preserve approved branch and outcome meaning."
+      ]
+    },
+    "output": {
+      "fields": {
+        "output_id": {
+          "required": true,
+          "meaning": "Stable identifier for an analytical output.",
+          "population_rule": "Populate from approved analytical planning."
+        },
+        "output_type": {
+          "required": true,
+          "meaning": "Type of analytical output.",
+          "population_rule": "Populate from approved planning."
+        },
+        "output_definition": {
+          "required": true,
+          "meaning": "Definition of the expected output.",
+          "population_rule": "Populate from approved planning."
+        },
+        "output_name": {
+          "required": true,
+          "meaning": "Name of the analytical output.",
+          "population_rule": "Populate from approved planning."
+        },
+        "output_description": {
+          "required": true,
+          "meaning": "Meaning of the analytical output.",
+          "population_rule": "Preserve approved output meaning."
+        },
+        "output_stage": {
+          "required": false,
+          "meaning": "Stage at which the output is produced.",
+          "population_rule": "Populate where applicable."
+        },
+        "workflow_reference": {
+          "required": false,
+          "meaning": "Workflow step producing the output.",
+          "population_rule": "Reference the applicable Workflow."
+        },
+        "decision_reference": {
+          "required": false,
+          "meaning": "Decision associated with the output.",
+          "population_rule": "Reference the applicable Decision."
+        },
+        "source_reference": {
+          "required": true,
+          "meaning": "Source supporting the output definition.",
+          "population_rule": "Populate from approved planning."
+        }
+      },
+      "constraints": [
+        "Outputs must represent approved analytical outputs.",
+        "Do not invent findings or results."
+      ]
+    }
+  },
+  "traceability_object": {
+    "object_name": "traceability",
+    "fields": [
+      "traceability_id",
+      "blueprint_element_reference",
+      "source_layer",
+      "source_artifact",
+      "source_object",
+      "target_object",
+      "source_reference",
+      "relationship",
+      "provenance"
+    ],
+    "source_ownership_model": [
+      "P1 → Business Requirement",
+      "P2 → Data Foundation",
+      "MQ1 → Analytical Objective",
+      "MQ2 → KPI Planning",
+      "MQ3 → Analytical Structure and SQL Planning Strategy",
+      "MQ4 → Workflow, Decisions, Branches and Outputs"
+    ],
+    "constraints": [
+      "Important Blueprint elements must remain traceable.",
+      "Do not create a new source of truth without authority.",
+      "Preserve inherited meaning where applicable."
+    ]
+  },
+  "limitation_and_controlled_exception_object": {
+    "object_name": "limitation_or_controlled_exception",
+    "fields": [
+      "limitation_id",
+      "limitation_description",
+      "affected_object",
+      "impact",
+      "status",
+      "controlled_treatment",
+      "resolution_status",
+      "source_reference"
+    ],
+    "constraints": [
+      "Do not silently remove limitations.",
+      "Do not invent a resolution.",
+      "Do not convert an unresolved limitation into an approved fact."
+    ]
+  },
+  "validation_object": {
+    "object_name": "validation",
+    "fields": [
+      "validation_id",
+      "validation_area",
+      "validation_rule",
+      "validation_type",
+      "validation_target",
+      "expected_condition",
+      "validation_result",
+      "validation_source",
+      "validation_state",
+      "validation_reference"
+    ],
+    "validation_areas": [
+      "Specification conformance",
+      "Instance conformance",
+      "Current requirement-set coverage where applicable",
+      "P1 requirement continuity",
+      "P2 data grounding",
+      "MQ1 objective continuity",
+      "MQ2 KPI continuity",
+      "MQ3 analytical structure continuity",
+      "MQ4 workflow continuity",
+      "KPI formula preservation",
+      "Analytical grain preservation",
+      "Metric and dimension continuity",
+      "Filter continuity",
+      "Business rule continuity",
+      "Workflow and decision continuity",
+      "Known limitation preservation",
+      "Markdown/JSON semantic parity",
+      "Decision Tree and Workflow Diagram alignment",
+      "Project 3 boundary",
+      "Project 3 → Project 4 handoff"
+    ]
+  },
+  "handoff_object": {
+    "object_name": "handoff",
+    "fields": [
+      "handoff_id",
+      "source_artifact",
+      "target_project",
+      "handoff_status",
+      "receiving_stage",
+      "handoff_artifact",
+      "required_information",
+      "boundary_status",
+      "preserved_information",
+      "source_reference"
+    ],
+    "constraints": [
+      "Do not hand off an unvalidated final state.",
+      "Project 3 must not contain executable SQL.",
+      "Project 4 receives the approved analytical planning output and converts it into executable SQL workflows."
+    ]
+  },
+  "specification_conformance_and_usage_rules": {
+    "specification_usage": [
+      "The Specification defines reusable structure.",
+      "The Instance implements the Specification for a current business-problem case.",
+      "Current-case values must not be inserted into the reusable Specification.",
+      "The Specification must remain domain-agnostic.",
+      "The Specification must remain dataset-agnostic.",
+      "The Specification must remain business-problem-agnostic.",
+      "The Instance must conform to the Specification.",
+      "Markdown and JSON representations of the Specification must remain semantically aligned."
+    ],
+    "instance_population_rules": [
+      "Populate current-case information only from approved upstream sources.",
+      "Preserve approved meaning.",
+      "Preserve approved formulas.",
+      "Preserve approved grain.",
+      "Preserve approved filters.",
+      "Preserve approved business rules.",
+      "Preserve approved workflow and decision logic.",
+      "Preserve approved limitations.",
+      "Maintain source traceability."
+    ],
+    "prohibited_changes": [
+      "New requirements",
+      "New KPIs",
+      "Changed KPI formulas",
+      "Unsupported metrics",
+      "Unsupported dimensions",
+      "Unsupported analytical grain",
+      "Unsupported filters",
+      "Unsupported business rules",
+      "Unsupported entities",
+      "Unsupported relationships",
+      "Unsupported dependencies",
+      "Unsupported workflow branches",
+      "Invented limitation resolutions",
+      "Executable SQL",
+      "Production execution",
+      "Project 5 logic",
+      "Project 6 logic"
+    ],
+    "conformance_requirement": "Any current-case Blueprint Instance must conform to this Specification without changing the reusable Specification to fit the case."
+  }
+}

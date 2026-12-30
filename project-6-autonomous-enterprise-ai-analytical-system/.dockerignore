@@ -1,0 +1,56 @@
+# Project 6 — Docker Build Context Exclusions (.dockerignore)
+# Strictly excludes secrets, local runtime state, virtualenvs, logs, tests, raw CSVs,
+# and private documentation so they never enter the container image or Cloud Build upload.
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*service-account*.json
+*credentials*.json
+*.pem
+*.key
+
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime state & databases
+runtime/
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Git & IDE files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Private blueprints, governance docs & raw CSV datasets
+00 Project Blueprints/
+03 Project 6 Blueprints/
+06 Limitation/
+**/database files/
+*.csv
+*.docx
+*.pdf
+
+# Development-only folders not required at container runtime
+tests/
+deployment/
+*.lock.txt

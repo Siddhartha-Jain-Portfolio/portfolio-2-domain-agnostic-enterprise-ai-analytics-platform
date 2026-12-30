@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "sidra_bank",
+  "domain_name": "Sidra Bank",
+  "owner_approval_status": "APPROVED_FROM_V2_BASELINE",
+  "rules": [
+    {
+      "rule_id": "BR-CUST-01",
+      "concept": "customer_account_requirement",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-CUST-01 — Customer Must Hold At Least One Account",
+      "applies_when_keywords": ["customer", "account", "rejected applicant"],
+      "mandatory": true,
+      "checkable": false,
+      "required_sql_tokens": [],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": null,
+      "description": "Every actual customer must hold at least one savings or loan account. Rejected non-customer applicants remain in loan_applications with empty customer_id."
+    },
+    {
+      "rule_id": "BR-SAV-01",
+      "concept": "savings_account_terms",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-SAV-01 — Basic Savings Account Terms",
+      "applies_when_keywords": [
+        "savings interest",
+        "savings interest credit",
+        "quarterly interest",
+        "interest expense",
+        "interest paid on savings"
+      ],
+      "mandatory": true,
+      "checkable": true,
+      "required_sql_tokens": ["SAVINGS_INTEREST_CREDIT"],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": "INR",
+      "description": "Zero minimum balance, uniform 4.00% p.a. quarterly interest credit, zero maintenance penalties. Savings interest credits are bank interest expense."
+    },
+    {
+      "rule_id": "BR-LOAN-01",
+      "concept": "personal_loan_limits",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-LOAN-01 — Personal Loan Ceiling & Tenure",
+      "applies_when_keywords": ["personal loan"],
+      "mandatory": true,
+      "checkable": false,
+      "required_sql_tokens": [],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": "INR",
+      "description": "Personal loans <= INR 1,00,000, 24 months, uniform 14.00% p.a. reducing balance."
+    },
+    {
+      "rule_id": "BR-LOAN-02",
+      "concept": "small_business_loan_limits",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-LOAN-02 — Small Business Loan Limits & Tenure",
+      "applies_when_keywords": ["small business loan", "business loan"],
+      "mandatory": true,
+      "checkable": false,
+      "required_sql_tokens": [],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": "INR",
+      "description": "Small business loans INR 3,00,000–10,00,000 (36 months for 3L–5L; 60 months for >5L–10L), uniform 12.00% p.a. reducing balance."
+    },
+    {
+      "rule_id": "BR-CRED-01",
+      "concept": "dual_credit_assessment",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-CRED-01 — Dual Credit Assessment & Repayment Capacity",
+      "applies_when_keywords": ["cibil", "alternative", "credit assessment", "emi"],
+      "mandatory": true,
+      "checkable": false,
+      "required_sql_tokens": [],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": null,
+      "description": "CIBIL >= 650 standard, 600–649 manual, <600 declined. Alternative >= 60/100 (50 behaviour + 50 questionnaire, zero education points). Both require EMI/income <= 45%."
+    },
+    {
+      "rule_id": "BR-FIN-01",
+      "concept": "cash_basis_interest_income",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-FIN-01 — Cash-Basis Interest Income",
+      "applies_when_keywords": ["interest income", "loan interest", "nii", "net interest income"],
+      "mandatory": true,
+      "checkable": true,
+      "required_sql_tokens": ["interest_component_paid"],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": "INR",
+      "description": "Only collected interest_component_paid is recognised as loan interest income. Principal repayments and funding_sources are never operating revenue."
+    },
+    {
+      "rule_id": "BR-NPA-01",
+      "concept": "npa_classification_rule",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-NPA-01 — 90-Day Overdue NPA Classification",
+      "applies_when_keywords": ["npa", "overdue", "default", "dpd"],
+      "mandatory": true,
+      "checkable": true,
+      "required_sql_tokens": ["outstanding_principal_cutoff"],
+      "disallowed_sql_tokens": [],
+      "expected_timezone": null,
+      "currency_code": "INR",
+      "description": "Loans overdue > 90 days are classified NPA (SMA_0: 1-30, SMA_1: 31-60, SMA_2: 61-90). Internal targets: <=5% preferred, 10% warning ceiling."
+    }
+  ]
+}

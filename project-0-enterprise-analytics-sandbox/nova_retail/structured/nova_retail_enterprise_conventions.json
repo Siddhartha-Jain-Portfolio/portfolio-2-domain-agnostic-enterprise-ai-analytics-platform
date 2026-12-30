@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "nova_retail",
+  "domain_name": "Nova Retail",
+  "owner_approval_status": "APPROVED_FROM_EXISTING_SOURCES",
+  "generated_from": [
+    {
+      "source_doc": "Nova_Retail_Company_Profile.md",
+      "version": "1.0"
+    },
+    {
+      "source_doc": "Nova_Retail_Business_Rule_Book.md",
+      "version": "1.0"
+    },
+    {
+      "source_doc": "Nova_Retail_KPI_Framework.md",
+      "version": "4.3"
+    },
+    {
+      "source_doc": "Nova_Retail_Data_Dictionary.md",
+      "version": "9.2"
+    },
+    {
+      "source_doc": "Nova_Retail_Metadata_Catalog.md",
+      "version": "1.3"
+    },
+    {
+      "source_doc": "Nova_Retail_Ground_Truth_Reports.md",
+      "version": "1.2"
+    }
+  ],
+  "conventions": [
+    {
+      "convention_id": "CONV-ENT-01",
+      "name": "Enterprise Identity",
+      "value": "Nova Retail Ltd. (Omnichannel Retail Enterprise)",
+      "description": "Omnichannel retail enterprise selling Electronics, Apparel, and Home Goods through Physical POS and E-Commerce across North, South, East, and West regions.",
+      "source_doc": "Nova_Retail_Company_Profile.md",
+      "section_title": "1. Company Identity",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-CURR-01",
+      "name": "Reporting Currency",
+      "value": {
+        "currency_code": "INR",
+        "currency_symbol": "₹",
+        "currency_name": "Indian Rupee"
+      },
+      "description": "All monetary columns (unit_cost, unit_price, gross_amount, tax_amount, net_amount, discount_amount, line_net_total, refund_amount), monetary KPIs (KPI-FIN-02, KPI-OPS-01), and ground_truth_metrics.unit = 'CURRENCY' are expressed in Indian Rupee (INR / ₹).",
+      "source_doc": "Nova_Retail_Company_Profile.md",
+      "section_title": "7. Approved Reporting & Calendar Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-TZ-01",
+      "name": "Business Reporting Timezone",
+      "value": {
+        "timezone": "Asia/Kolkata",
+        "abbreviation": "IST",
+        "utc_offset": "UTC+05:30",
+        "physical_storage_timezone": "UTC"
+      },
+      "description": "Physical BigQuery TIMESTAMP values are stored in UTC, while approved business reporting-period boundaries and date comparisons use India Standard Time (IST, Asia/Kolkata, e.g. DATE(..., 'Asia/Kolkata')).",
+      "source_doc": "Nova_Retail_KPI_Framework.md",
+      "section_title": "2.5 Approved Reporting & Calendar Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-CAL-01",
+      "name": "Fiscal Calendar",
+      "value": {
+        "calendar_type": "Calendar Year",
+        "fiscal_year_months": "January–December",
+        "periods": {
+          "Q1": "January–March",
+          "Q2": "April–June",
+          "Q3": "July–September",
+          "Q4": "October–December",
+          "H1": "January–June",
+          "H2": "July–December"
+        }
+      },
+      "description": "Nova Retail follows the Calendar Year (January–December) for fiscal and reporting periods.",
+      "source_doc": "Nova_Retail_Company_Profile.md",
+      "section_title": "7. Approved Reporting & Calendar Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-DATE-01",
+      "name": "Operational Fulfilled-Order Date Proxy",
+      "value": "DATE(orders.order_timestamp, 'Asia/Kolkata') filtered by orders.order_status = 'FULFILLED'",
+      "description": "Because no dedicated fulfilled_date column exists in orders, DATE(orders.order_timestamp, 'Asia/Kolkata') is the approved operational reporting proxy for fulfilled-order KPIs (KPI-FIN-01, KPI-FIN-02, KPI-FIN-03, KPI-CUST-01, KPI-CUST-02).",
+      "source_doc": "Nova_Retail_KPI_Framework.md",
+      "section_title": "4. Financial KPIs / 6. Customer & Digital KPIs",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-DATE-02",
+      "name": "Pure DATE Columns vs TIMESTAMP Timezone Handling",
+      "value": {
+        "pure_date_columns_not_shifted": [
+          "returns.return_date",
+          "purchase_orders.expected_delivery_date",
+          "inventory.last_restock_date",
+          "stores.opened_date"
+        ],
+        "timestamp_columns_stored_utc": [
+          "orders.order_timestamp",
+          "customers.signup_date",
+          "purchase_orders.po_date",
+          "purchase_orders.actual_delivery_date"
+        ]
+      },
+      "description": "Pure DATE columns are not timezone-shifted. TIMESTAMP partition expressions DATE(order_timestamp) and DATE(po_date) evaluate in UTC by default; queries slicing business dates in IST should include adjacent UTC partition days.",
+      "source_doc": "Nova_Retail_Metadata_Catalog.md",
+      "section_title": "5. Partitioning Strategy",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-ROLLUP-01",
+      "name": "Ratio KPI Roll-Up Rule",
+      "value": "Broader-Level KPI = Total Numerator / Total Denominator × 100",
+      "description": "Ratio-based KPIs and AOV must be recalculated from underlying numerators and denominators when aggregating to broader levels; lower-level percentages or AOVs must not be simply averaged when populations differ.",
+      "source_doc": "Nova_Retail_KPI_Framework.md",
+      "section_title": "2.3 Consistent Roll-Up & 7. Metric Granularity & Aggregation Rules",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "CONV-DATE-03",
+      "name": "IST Alignment of BR-CUST-01 & Data Dictionary Section 6",
+      "value": null,
+      "description": "BR-CUST-01 (Nova_Retail_Business_Rule_Book.md) and Nova_Retail_Data_Dictionary.md Section 6 still write DATE(orders.order_timestamp) and DATE(actual_delivery_date) without 'Asia/Kolkata', whereas KPI Framework v4.3 and Ground Truth v1.2 mandate IST ('Asia/Kolkata').",
+      "source_doc": "Nova_Retail_Business_Rule_Book.md",
+      "section_title": "BR-CUST-01 --- Return Eligibility Window",
+      "owner_approval_status": "PENDING_OWNER_APPROVAL"
+    }
+  ],
+  "unresolved_matters": [
+    "Default definition of unqualified 'Total Sales / Revenue' (gross-of-returns pre-tax order_items.line_net_total vs post-returns orders.gross_amount vs tax-inclusive orders.net_amount).",
+    "Precedence between BR-COMM-03 standard category tax rates and products.tax_rate.",
+    "IST alignment of BR-CUST-01 and Data Dictionary Section 6 date expressions.",
+    "Owner-approved numeric validation tolerances."
+  ]
+}

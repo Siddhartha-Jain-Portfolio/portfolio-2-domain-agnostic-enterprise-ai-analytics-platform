@@ -1,0 +1,125 @@
+{
+  "enterprise_id": "nova_retail",
+  "dataset_id": "portfolio-2-enterprise-ai.nova_retail",
+  "database_type": "bigquery",
+  "schema_version": "ground-truth-v1.2",
+  "metadata_available": true,
+  "ground_truth_available": true,
+  "approved_thresholds": false,
+  "tables": [
+    "stores",
+    "products",
+    "customers",
+    "vendors",
+    "orders",
+    "order_items",
+    "returns",
+    "inventory",
+    "purchase_orders",
+    "ground_truth_metrics"
+  ],
+  "dqf_checks": [
+    {
+      "check_id": "MQ1-D2-004",
+      "category": "DQF",
+      "description": "Schema, column presence and completeness verification",
+      "source_ref": "MQ1_Validation_Rules_and_Criteria_Register_v3.md"
+    },
+    {
+      "check_id": "MQ1-D2-008",
+      "category": "DQF",
+      "description": "Primary-key uniqueness and duplicate record verification",
+      "source_ref": "MQ1_Validation_Rules_and_Criteria_Register_v3.md"
+    },
+    {
+      "check_id": "MQ1-D2-014",
+      "category": "DQF",
+      "description": "Value range and analytical consistency verification",
+      "source_ref": "MQ1_Validation_Rules_and_Criteria_Register_v3.md"
+    }
+  ],
+  "rv_checks": [
+    {
+      "check_id": "B01",
+      "category": "RV",
+      "description": "Average Order Value",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-FIN-02"
+    },
+    {
+      "check_id": "B02",
+      "category": "RV",
+      "description": "Gross Profit Margin",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-FIN-01"
+    },
+    {
+      "check_id": "B03",
+      "category": "RV",
+      "description": "Net Revenue Realization Rate (diagnostic only)",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-FIN-03",
+      "hold_reason": "returns.return_date is request date, not approval date"
+    },
+    {
+      "check_id": "B04",
+      "category": "RV",
+      "description": "Current Stockout Rate",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-OPS-03",
+      "hold_reason": "Geographic scope and active product-location population unresolved"
+    },
+    {
+      "check_id": "B05",
+      "category": "RV",
+      "description": "Inventory Stock Value",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "business_rule_ref": "Mapped in Project 3",
+      "kpi_ref": "KPI-OPS-01"
+    },
+    {
+      "check_id": "B06",
+      "category": "RV",
+      "description": "Vendor Lead-Time Compliance Rate",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-OPS-02",
+      "hold_reason": "South-region attribution unresolved under SG-001"
+    },
+    {
+      "check_id": "B07",
+      "category": "RV",
+      "description": "Approved Product Return Record Rate",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "business_rule_ref": "Mapped in Project 3",
+      "kpi_ref": "KPI-CUST-01"
+    },
+    {
+      "check_id": "B08",
+      "category": "RV",
+      "description": "E-Commerce Order Fulfillment Rate",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-CUST-02"
+    },
+    {
+      "check_id": "B09",
+      "category": "RV",
+      "description": "Regional Average Order Value",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "business_rule_ref": "Mapped in Project 3",
+      "kpi_ref": "KPI-FIN-02"
+    },
+    {
+      "check_id": "B10",
+      "category": "RV",
+      "description": "Highest Current Stockout Rate by Region",
+      "source_ref": "MQ2_Business_Validation_SQL_Library_v1.3.sql",
+      "kpi_ref": "KPI-OPS-03",
+      "hold_reason": "Approved multi-region ranking scope unresolved"
+    }
+  ],
+  "unresolved_dependencies": [
+    "D-01 to D-06 outcome/threshold approval decisions pending",
+    "U-01 to U-11 upstream source discrepancies carried forward",
+    "Stage 4 live BigQuery validation not yet executed"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "enterprise_id": "sidra_bank",
+  "domain_name": "Sidra Bank",
+  "owner_approval_status": "APPROVED_FROM_V2_BASELINE",
+  "conventions": [
+    {
+      "convention_id": "SB-CONV-ENT-01",
+      "name": "Enterprise Identity",
+      "value": "Sidra Bank (Fictional regional cooperative-style bank, Uttar Pradesh, India)",
+      "description": "Five district-based branches (Fatehpur, Bahraich, Siddharthnagar, Chitrakoot, Balrampur). Observation period: 1 January 2022 to 30 June 2026.",
+      "source_doc": "Sidra_Bank_Company_Profile.md",
+      "section_title": "1. Company Identity",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "SB-CONV-CURR-01",
+      "name": "Reporting Currency",
+      "value": { "currency_code": "INR", "currency_symbol": "₹", "currency_name": "Indian Rupee" },
+      "description": "All monetary amounts, deposits, loans, repayments, expenses, and funding are denominated in INR (₹).",
+      "source_doc": "Sidra_Bank_Company_Profile.md",
+      "section_title": "4. Approved Reporting Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "SB-CONV-TZ-01",
+      "name": "Business Reporting Timezone",
+      "value": { "timezone": "Asia/Kolkata", "abbreviation": "IST", "utc_offset": "UTC+05:30" },
+      "description": "All dates represent Indian Standard Time calendar dates (DATE values stored as ISO YYYY-MM-DD).",
+      "source_doc": "Sidra_Bank_Company_Profile.md",
+      "section_title": "4. Approved Reporting Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "SB-CONV-PERIOD-01",
+      "name": "Observation Period",
+      "value": { "start_date": "2022-01-01", "end_date": "2026-06-30", "duration_years": 4.5 },
+      "description": "All transactions and events occur within 2022-01-01 to 2026-06-30. Active loans extending past 2026-06-30 remain outstanding.",
+      "source_doc": "Sidra_Bank_Company_Profile.md",
+      "section_title": "4. Approved Reporting Conventions",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "SB-CONV-REV-01",
+      "name": "Cash-Basis Loan Interest Income",
+      "value": "SUM(loan_repayments.interest_component_paid) WHERE payment_date IS NOT NULL AND payment_date <= '2026-06-30'",
+      "description": "Only actually collected interest is recognised as loan interest income. Principal repayments and capital/funding receipts are never income.",
+      "source_doc": "Sidra_Bank_Business_Rule_Book.md",
+      "section_title": "BR-FIN-01 — Cash-Basis Interest Income",
+      "owner_approval_status": "APPROVED"
+    },
+    {
+      "convention_id": "SB-CONV-PROV-01",
+      "name": "Illustrative Loan-Loss Provisioning (Management Assumption)",
+      "value": { "standard_sma_rate_pct": 0.4, "npa_rate_pct": 15.0, "base": "outstanding_principal_cutoff" },
+      "description": "Synthetic management assumption applied to outstanding principal at cutoff, reported separately alongside Operating Profit Before Provisions. Not a statutory RBI rate.",
+      "source_doc": "Sidra_Bank_KPI_Framework.md",
+      "section_title": "3. Loan-Loss Provisioning",
+      "owner_approval_status": "APPROVED"
+    }
+  ]
+}

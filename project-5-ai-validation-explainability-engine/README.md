@@ -1,8 +1,7 @@
 # Project 5 — AI Validation & Explainability Engine
 
-- **Purpose:** Validates analytical outputs, classifies Data Quality Flags (DQF) and Rule Violations (RV), and calculates confidence scores.
-- **Problem Addressed:** Ensures successful SQL execution is never confused with analytically correct, trustworthy results.
-- **Main Responsibility:** Enforce evidence-backed finding traceability, `HELD_UNRESOLVED` safety, and the governing confidence formula.
-- **Expected Primary Output:** Validation and Explainability Framework, finding records, and confidence assessment.
-- **Platform Connection:** Evaluates Project 4 outputs against upstream requirements and informs Project 6 release decisions.
-- **Current Status:** Initial README placeholder. Approved deliverables will be added in a subsequent update.
+Validates analytical execution outputs, classifies data-quality (DQF) and rule-validation (RV) findings, and computes evidence-backed explainability and usability states.
+
+## Runtime Specifications (`specs/`)
+- `Project_5_AI_Analytical_Validation_and_Explainability_Framework_Specification_v1.3.json`
+- `Project_5_System_Instruction_v1.3.md`

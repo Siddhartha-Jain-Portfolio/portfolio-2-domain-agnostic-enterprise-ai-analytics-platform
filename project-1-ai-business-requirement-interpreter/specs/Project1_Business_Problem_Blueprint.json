@@ -1,0 +1,246 @@
+{
+  "artifact_identity": {
+    "document_name": "Business Problem Blueprint",
+    "project": "Project 1 — Business Requirement Structuring",
+    "version": "V5.1",
+    "status": "FINAL — APPROVED FOR PORTFOLIO USE (Template Specification; aligned across Markdown and JSON)",
+    "companion_markdown": "Project1_Business_Problem_Blueprint.md",
+    "canonical_instance_schema": "Project1_Business_Problem_Blueprint_Instance.schema.json",
+    "schema_version": "1.0"
+  },
+  "business_problem_blueprint": {
+    "requirement_overview": {
+      "requirement_id": "[Stable unique requirement identifier, e.g., REQ-001]",
+      "standardized_business_requirement": "[Concise standardized statement of the business requirement represented by this blueprint.]",
+      "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+      "source": [
+        "[Applicable approved source(s)]"
+      ]
+    },
+    "business_understanding": {
+      "stakeholder_perspective": {
+        "stakeholders": [
+          {
+            "value": "[Business stakeholder, role, function, or stakeholder group, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ]
+      },
+      "business_concern": {
+        "concerns": [
+          {
+            "value": "[Business issue, situation, performance concern, decision need, or question that motivates the requirement]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ]
+      },
+      "business_objective": {
+        "objectives": [
+          {
+            "value": "[Business objective the requirement is intended to support or address]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ]
+      }
+    },
+    "business_context": {
+      "context": [
+        {
+          "value": "[Relevant business, organizational, operational, market, process, enterprise, or other approved context established for understanding the requirement.]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ]
+    },
+    "analytical_requirements": {
+      "analytical_intent": [
+        {
+          "value": "[What the business expects the analysis to help understand, compare, explain, evaluate, monitor, or decide]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ],
+      "required_kpis_measures": [
+        {
+          "name": "[KPI or measure established by the requirement]",
+          "business_meaning_or_role": "[Established business meaning or role in the requirement]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ],
+      "business_entities": [
+        {
+          "name": "[Business entity relevant to the requirement]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ],
+      "scope": {
+        "organisational_scope": [
+          {
+            "value": "[Department, function, business unit, or organisational scope, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ],
+        "geographic_scope": [
+          {
+            "value": "[Geographic scope, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ],
+        "channel_scope": [
+          {
+            "value": "[Channel or interaction scope, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ],
+        "other_supported_scope": [
+          {
+            "value": "[Additional scope dimension only where explicitly established or supported by approved sources]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ]
+      },
+      "time": {
+        "time_periods": [
+          {
+            "value": "[Required time period, date range, reporting period, or temporal condition, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ],
+        "comparison_periods": [
+          {
+            "value": "[Required comparison period or comparison basis, where established]",
+            "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+            "source": [
+              "[Applicable approved source]"
+            ]
+          }
+        ]
+      }
+    },
+    "constraints_and_assumptions": {
+      "constraints": [
+        {
+          "value": "[Business, operational, organizational, policy, process, or other constraint established by approved sources]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ],
+      "assumptions": [
+        {
+          "value": "[Assumption explicitly established or approved upstream]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ],
+      "applicable_business_rule_refs": [
+        {
+          "rule_id": "[Optional approved business rule identifier, where established]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ]
+    },
+    "missing_information_and_clarification": {
+      "missing_information": [
+        {
+          "value": "[Information required for reliable interpretation or downstream use that is not currently established]",
+          "information_state": "UNCERTAIN",
+          "source": [
+            "[Applicable approved source, such as Missing Information Report]"
+          ]
+        }
+      ],
+      "clarification_requirements": [
+        {
+          "value": "[Question or clarification needed to resolve an identified ambiguity or information gap]",
+          "information_state": "UNCERTAIN",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ]
+    },
+    "expected_analytical_outcome": {
+      "outcomes": [
+        {
+          "value": "[Expected answer, finding, comparison, explanation, evaluation, or other analytical outcome established by the requirement.]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source]"
+          ]
+        }
+      ]
+    },
+    "priority": {
+      "priorities": [
+        {
+          "value": "[Established priority level or priority classification, where supported]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]",
+          "source": [
+            "[Applicable approved source(s)]"
+          ]
+        }
+      ]
+    },
+    "traceability": {
+      "requirement_traceability": [
+        {
+          "blueprint_component": "[Blueprint component]",
+          "element": "[Specific requirement element, where applicable]",
+          "upstream_source_or_artifact": "[Approved source or artifact]",
+          "supporting_information": "[What supports the component]",
+          "information_state": "[USER-EXPLICIT | CONTEXT-SUPPORTED | UPSTREAM-EXTRACTED | UNCERTAIN]"
+        }
+      ]
+    },
+    "handoff_status": {
+      "status": "[Lifecycle status of this Blueprint instance at the MQ4 handoff point]",
+      "next_stage": "[MQ5 validation or other formally defined downstream stage]",
+      "boundary_status": "[MQ4 representation complete; MQ5 validation not yet performed]",
+      "information_state": "[UPSTREAM-EXTRACTED | CONTEXT-SUPPORTED | UNCERTAIN | as applicable]",
+      "source": [
+        "[Applicable approved architectural / Project 1 source(s)]"
+      ]
+    }
+  }
+}
