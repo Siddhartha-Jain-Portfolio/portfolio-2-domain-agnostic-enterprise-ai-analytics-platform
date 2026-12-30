@@ -24,4 +24,4 @@
 
 ## Deployment Status
 
-Local implementation and offline regression testing are complete (`160/160` passing). **Google Cloud Run** (`asia-south1`, keyless service account, scale-to-zero) is the planned hosting platform — **not yet deployed**.
+Local implementation and offline regression testing are complete (`157` passed, `3` skipped, `0` failed, `0` errors). **Google Cloud Run** (`asia-south1`, keyless service account, scale-to-zero) is the planned hosting platform — **not yet deployed**.
