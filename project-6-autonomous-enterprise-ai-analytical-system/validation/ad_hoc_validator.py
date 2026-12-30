@@ -454,7 +454,60 @@ def run_ad_hoc_checks(
             )
         )
 
-    # 8. Optional total-vs-breakdown reconciliation
+    # 8. Deterministic semantic concept alignment check (zero LLM calls)
+    _q_concept_patterns: tuple[tuple[str, re.Pattern[str], re.Pattern[str]], ...] = (
+        (
+            "acquisition/marketing channel",
+            re.compile(r"\b(references?|referrals?|direct\s+sales|digital\s+marketing|acquisition\s+channel|word\s+of\s+mouth|cold\s+call(?:ing)?|local\s+agents?)\b", re.IGNORECASE),
+            re.compile(r"\b(referral|reference|acquisition_channel|marketing_channel|lead_source|channel|source|campaign)\b", re.IGNORECASE),
+        ),
+        (
+            "training/hiring method",
+            re.compile(r"\b(train(?:ing)?\s+method|workshops?|shadowing|online\s+courses?|onboarding\s+process|recruiting\s+method)\b", re.IGNORECASE),
+            re.compile(r"\b(training|workshop|course|onboarding|recruit|hiring_source|source)\b", re.IGNORECASE),
+        ),
+        (
+            "qualitative process/strategy",
+            re.compile(r"\bhow\s+(?:do|does|did)\s+(?:you|we|they|staff|officers|teams)\s+(?:usually|typically|normally|generally)?\s*(?:acquire|find|source|recruit|train|market|attract)\b", re.IGNORECASE),
+            re.compile(r"\b(channel|source|method|strategy|referral|campaign|training|process)\b", re.IGNORECASE),
+        ),
+    )
+    _sql_text = str(p4_out.get("sql") or "") + " " + " ".join(columns)
+    semantic_mismatch_label: Optional[str] = None
+    for label, q_rx, sql_rx in _q_concept_patterns:
+        if q_rx.search(question or "") and not sql_rx.search(_sql_text):
+            semantic_mismatch_label = label
+            break
+    if semantic_mismatch_label is not None:
+        checks.append(
+            AdHocCheckItem(
+                "ADHOC-SEMANTIC",
+                "Question-to-SQL concept alignment",
+                "WARN",
+                f"UNSUPPORTED_BY_DATA: Question asks about {semantic_mismatch_label}, but executed SQL does not reference a matching column or dimension. Do not treat proxy groupings as an answer.",
+                details={"missing_concept": semantic_mismatch_label},
+            )
+        )
+    elif any(q_rx.search(question or "") for _, q_rx, _ in _q_concept_patterns):
+        checks.append(
+            AdHocCheckItem(
+                "ADHOC-SEMANTIC",
+                "Question-to-SQL concept alignment",
+                "PASS",
+                "Executed SQL references a dimension matching the requested concept.",
+            )
+        )
+    else:
+        checks.append(
+            AdHocCheckItem(
+                "ADHOC-SEMANTIC",
+                "Question-to-SQL concept alignment",
+                "NOT_APPLICABLE",
+                "No unrecorded qualitative process/channel concept mismatch detected.",
+            )
+        )
+
+    # 9. Optional total-vs-breakdown reconciliation
     if reconciliation_total is not None and reconciliation_column is not None:
         checks.append(
             reconcile_total_and_breakdown(

@@ -94,7 +94,14 @@ class P3Engine:
                 "dimensions — do NOT introduce unnecessary date or category grouping. "
                 "When a question asks for trends over multiple months or years without requesting daily detail, "
                 "specify monthly or yearly grain. "
-                "Do not invent unavailable features or unsupported KPIs. Follow every required nested property, "
+                "Do not invent unavailable features or unsupported KPIs. "
+                "STRICT ANTI-PROXY-SUBSTITUTION RULE: If the requested business concept, process, channel, method, or "
+                "dimension (for example acquisition channels, marketing methods, training methods, or sourcing practices) "
+                "is NOT represented in the available schema, metadata, or approved enterprise documentation, do NOT "
+                "substitute another available column (such as category, segment, type, region, or branch) as a proxy. "
+                "Explicitly mark the analytical plan limitation with status 'UNSUPPORTED_BY_DATA' / 'DATA_UNAVAILABLE' "
+                "and state clearly which requested information is missing. "
+                "Follow every required nested property, "
                 "field name, data type, enum, and additionalProperties restriction."
                 + schema_block
             )

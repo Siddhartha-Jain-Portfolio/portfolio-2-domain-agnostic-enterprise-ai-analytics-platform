@@ -259,6 +259,11 @@ class P4Engine:
                 "DISAMBIGUATION RULE: When two tables share an enum literal (for example 'CLOSED' appearing in both business_status and "
                 "asset_classification), ALWAYS choose the table and column whose documented allowed_enums match ALL user-mentioned categories "
                 "and the intended business concept in the question/clarification — never substitute a different status column from another table. "
+                "STRICT ANTI-PROXY-SUBSTITUTION RULE (DATA_UNAVAILABLE / UNSUPPORTED_BY_DATA): If the requested business concept, "
+                "dimension, channel, method, or process is NOT represented in SCHEMA_COLUMNS, P2_METADATA, or the approved enterprise "
+                "documentation, DO NOT substitute a different column (such as customer_category, segment, type, region, or branch) "
+                "and DO NOT generate a proxy SQL query. Instead return JSON with \"sql\": \"\", \"status\": \"UNSUPPORTED_BY_DATA\", "
+                "and \"notes\": \"DATA_UNAVAILABLE: <state clearly which requested information is missing>\". "
                 "When a question asks for overall entity, borrower, order or similar totals alongside optional downstream observations "
                 "(such as outcomes or returns), use LEFT JOIN rather than INNER JOIN so that entities without downstream records are not "
                 "silently excluded from the overall totals. Apply this based on the actual business question and table relationships; "
@@ -302,6 +307,26 @@ class P4Engine:
                         stage="P4",
                         message=f"P4 SQL generation failed: {exc}",
                         recoverable=True,
+                    ),
+                )
+            if isinstance(gen, dict) and str(gen.get("status") or "").strip().upper() in {"UNSUPPORTED_BY_DATA", "DATA_UNAVAILABLE"}:
+                reason = str(gen.get("notes") or gen.get("reason") or "Requested business concept is not available in the schema or documentation.").strip()
+                if not reason.upper().startswith(("DATA_UNAVAILABLE", "UNSUPPORTED_BY_DATA")):
+                    reason = f"UNSUPPORTED_BY_DATA: {reason}"
+                return StageResult(
+                    stage="P4",
+                    execution_status="Failed",
+                    spec_version=status.spec_version,
+                    si_version=status.si_version,
+                    schema_version=status.schema_version,
+                    sources_loaded=True,
+                    validation_performed=True,
+                    validation_errors=[reason],
+                    error=ErrorRecord(
+                        error_class="UNSUPPORTED_BY_DATA",
+                        stage="P4",
+                        message=reason,
+                        recoverable=False,
                     ),
                 )
             if not isinstance(gen, dict) or not isinstance(gen.get("sql"), str) or not gen["sql"].strip():

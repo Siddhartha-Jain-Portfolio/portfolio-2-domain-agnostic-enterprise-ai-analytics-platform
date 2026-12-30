@@ -855,6 +855,15 @@ def classify_failure_for_business(raw_error: str, *, live_mode: bool) -> Failure
             tone="info",
         )
     low = (raw_error or "").lower()
+    if any(tok in low for tok in ("unsupported_by_data", "data_unavailable")):
+        return FailureView(
+            message=(
+                "The requested information is not available in the connected data or approved business documentation. "
+                "Try asking a different question about the available records, or check the **Explore Data** tab to see what is tracked."
+            ),
+            can_retry=False,
+            tone="info",
+        )
     if any(tok in low for tok in ("503", "unavailable", "high demand", "timeout", "timed out", "connection", "eof")):
         return FailureView(
             message=(

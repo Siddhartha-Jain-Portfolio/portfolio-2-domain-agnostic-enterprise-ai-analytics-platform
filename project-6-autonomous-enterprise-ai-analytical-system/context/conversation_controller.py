@@ -47,6 +47,17 @@ _KNOWLEDGE_CUE_RE = re.compile(
     r")\b",
     re.IGNORECASE,
 )
+_QUALITATIVE_PROCESS_CUE_RE = re.compile(
+    r"\b("
+    r"how\s+(?:do|does|did|would)\s+(?:[\w'-]+\s+){0,2}(?:you|we|they|company|business|staff|officers?|teams?|management|reps?|employees?|agents?|partners?|stores?|branches?)\s+"
+    r"(?:usually|typically|normally|generally)?\s*"
+    r"(?:acquire|find|source|recruit|hire|train|onboard|market|sell|promote|attract|retain|reach|handle|manage)|"
+    r"how\s+(?:are|is)\s+[\w\s]{2,30}\s+(?:acquired|sourced|recruited|hired|trained|onboarded|marketed|promoted|attracted|retained)|"
+    r"what\s+(?:is|are)\s+(?:your|our|the)\s+(?:usual\s+|typical\s+|main\s+)?(?:process|strategy|approach|method|methods|channels?)\s+for|"
+    r"(?:direct\s+sales|digital\s+marketing|word\s+of\s+mouth|cold\s+call(?:ing)?|local\s+agents?|online\s+courses?|workshops?|shadowing)"
+    r")\b",
+    re.IGNORECASE,
+)
 _ANALYTICAL_CUE_RE = re.compile(
     r"\b("
     r"how\s+many|count\s+of|total\s+(sales|revenue|orders|customers|value|quantity|stock)|"
@@ -147,9 +158,12 @@ def classify_question_intent(text: str) -> IntentKind:
         return "analytical"
     has_knowledge = bool(_KNOWLEDGE_CUE_RE.search(cleaned))
     has_analytical = bool(_ANALYTICAL_CUE_RE.search(cleaned))
+    has_qualitative_process = bool(_QUALITATIVE_PROCESS_CUE_RE.search(cleaned))
     if has_knowledge and has_analytical:
         return "combined"
     if has_knowledge:
+        return "knowledge"
+    if has_qualitative_process and not has_analytical:
         return "knowledge"
     return "analytical"
 
