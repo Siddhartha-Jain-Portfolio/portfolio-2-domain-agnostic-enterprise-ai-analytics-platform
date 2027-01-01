@@ -2,7 +2,7 @@
 
 ## The Main Goal
 
-Once [Project 1](../project-1-ai-business-requirement-interpreter/README.md) understands what the user is asking, Project 2 answers the next practical question: **which tables and columns in the database actually hold the answer?** Instead of hardcoding table names for Nova Retail, I built a reusable, domain-agnostic discovery process that takes any `dataset_id`, inspects live Google BigQuery metadata, maps plain-English business meanings, verifies table connections, and checks data quality before handing off to planning.
+Once [Project 1](../project-1-ai-business-requirement-interpreter/README.md) understands what the user is asking, Project 2 answers the next practical question: **which tables and columns in the database actually hold the answer?** Instead of hardcoding table names for Nova Retail, I built a reusable, domain-agnostic discovery process that takes a selected `dataset_id`, inspects live Google BigQuery metadata, maps plain-English business meanings, verifies table connections, and checks data quality before handing off to planning.
 
 ## The Problem or Need
 
