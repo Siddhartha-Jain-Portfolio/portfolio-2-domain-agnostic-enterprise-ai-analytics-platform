@@ -10,7 +10,7 @@ Separate blueprints on paper don't help a business user ask a question and get a
 
 ## How I Built It
 
-1. **Coordinating P1–P5 like a choir conductor:** Aligned all upstream AI specs and connected Gemini (`gemini-3.5-flash-lite`) and Google BigQuery through Python (`orchestration/orchestrator.py`). Python validates every handoff format and tracks whether each stage passed, failed, or needed clarification.
+1. **Coordinating P1–P5 through one central orchestrator:** Aligned all upstream AI specs and connected Gemini (`gemini-3.5-flash-lite`) and Google BigQuery through Python (`orchestration/orchestrator.py`). Python coordinates the sequence—validating every handoff format and tracking whether each stage passed, failed, or needed clarification.
 2. **Smart session memory (`ContextManager`):** Real users ask follow-up questions without repeating themselves. `ContextManager` remembers completed questions and references within the current session—and automatically clears prior context when the user switches topics or enterprise databases so nothing leaks between **Nova Retail**, **Sidra Bank**, and **Sidra Packaging Industries**.
 3. **Controlled workflows (`WorkflowManager`):** Separates AI reasoning from rule enforcement. Gemini can propose actions and tool calls, while Python validates permissions, checks rules, decides whether to proceed/pause/stop, and enforces strict retry limits.
 4. **Modular, clean boundaries:** Organized code into dedicated packages (`connections/`, `context/`, `engines/`, `orchestration/`, `projects/`, `validation/`) with clear one-way dependencies.

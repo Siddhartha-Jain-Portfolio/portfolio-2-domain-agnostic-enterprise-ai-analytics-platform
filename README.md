@@ -6,7 +6,7 @@
 
 In **Portfolio 1**, I worked on Indian stock-market analysis, financial news themes, machine learning direction prediction, and layered SQL views in Google BigQuery. It taught me how to turn fragile manual spreadsheets into automated pipelines—but it also revealed one major limitation: **everything was built around one fixed stock-market table structure**. The moment you changed the database or industry, the setup broke.
 
-That limitation sparked **Portfolio 2**. I wanted to build a **domain-agnostic Enterprise AI Analytics Platform**—a system that discovers any company's database structure dynamically, reads that company's own business rules, executes safe read-only queries, and checks its own work before answering a user.
+That limitation sparked **Portfolio 2**. I wanted to build a **domain-agnostic Enterprise AI Analytics Platform**—designed to be reusable across different enterprise environments by discovering database structures dynamically, reading each company's own business rules, executing safe read-only queries, and checking its own work before answering a user. The demonstrated implementation and validation are based on three fictional enterprise environments: **Retail**, **Banking**, and **Manufacturing**.
 
 ## How the Platform Works (Projects 0–6)
 

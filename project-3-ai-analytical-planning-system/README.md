@@ -2,7 +2,7 @@
 
 ## The Main Goal
 
-By the end of [Project 2](../project-2-ai-dataset-discovery-system/README.md), the system knew what the user was asking and which tables existed—but having the raw ingredients still doesn't tell you how to cook the meal. **Project 3 acts like the strategic brain:** planning the exact analytical roadmap before a single line of SQL is written or executed.
+By the end of [Project 2](../project-2-ai-dataset-discovery-system/README.md), the system knew what the user was asking and which tables existed—but knowing the available data still does not define how to answer the question accurately. **Project 3 acts as the planning layer:** designing the exact analytical roadmap before a single line of SQL is written or executed.
 
 ## The Problem or Need
 
@@ -10,10 +10,10 @@ When AI writes SQL immediately without planning, it frequently mixes up the aggr
 
 ## How I Built It
 
-1. **Treating questions like math word problems:** Just like reading a word problem carefully before touching any formula, Project 3 separates the business question from the analytical objective. It classifies each request into one of four clear strategies—**descriptive**, **diagnostic**, **comparative**, or **predictive**—and states the expected analytical outcome upfront.
+1. **Separating the question from the analytical strategy:** Before selecting any formula, Project 3 distinguishes the business question from the analytical objective. It classifies each request into one of four clear strategies—**descriptive**, **diagnostic**, **comparative**, or **predictive**—and states the expected analytical outcome upfront.
 2. **Locking down exact KPI formulas & populations:** Every analytical objective maps to an approved KPI formula with an explicit numerator, denominator, time basis (period-based vs. point-in-time), and target population—so different stores, regions, or periods can never compute the same metric differently.
 3. **Defining grain, grouping & filters before aggregation:** Project 3 sets strict rules for **data grain** (e.g., product level vs. order level) to prevent double-counting, and keeps **filtering** (which records belong) strictly separate from **grouping** (how the answer is organized).
-4. **Mapping step-by-step workflows & decision trees:** Like numbered steps in a notebook where Step 1 feeds Step 2, the plan captures sequence, dependencies, and conditional branches. When a request hits a real data limit—such as Question 6's South-region vendor gap—the plan stops honestly and carries the limitation forward rather than inventing a fake branch.
+4. **Mapping step-by-step workflows & decision trees:** Using clear numbered stages where each output feeds the next, the plan captures sequence, dependencies, and conditional branches. When a request hits a real data limit—such as Question 6's South-region vendor gap—the plan stops honestly and carries the limitation forward rather than inventing a fake branch.
 5. **Packaging a reusable blueprint (zero SQL):** Combined Project 1, Project 2, and all planning rules into a universal, industry-independent **Analytical Execution Blueprint** (Markdown + JSON) plus the populated 10-question instance ready for Project 4.
 
 ## Important Decisions and Challenges

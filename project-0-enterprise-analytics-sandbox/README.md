@@ -11,7 +11,7 @@ Public toy datasets rarely include the messy rules that real analysts deal with:
 ## How I Built It
 
 ### 1. Starting With Nova Retail Ltd. (Retail)
-Just like a house needs separate rooms with clear rules so things stay organized, I first designed **Nova Retail Ltd.** from scratch:
+To keep the model organized with clear responsibilities and rules, I first designed **Nova Retail Ltd.** from scratch:
 
 - **Company & workflows:** Omnichannel retail selling Electronics, Apparel, and Home Goods across four Indian regions (North, South, East, West) through physical stores and e-commerce, with two core operational flows—**upstream** (buying from vendors, checking quality, stocking shelves) and **downstream** (browsing, purchasing, returning).
 - **Rules, KPIs & guardrails:** A Business Rule Book and KPI Framework so every store computes metrics consistently, with realistic constraints (e.g., discount ceilings, positive margin checks, category tax rates).

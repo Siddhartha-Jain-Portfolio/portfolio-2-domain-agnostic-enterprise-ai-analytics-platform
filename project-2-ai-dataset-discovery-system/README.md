@@ -10,16 +10,16 @@ This directly addresses the core limitation from Portfolio 1, where code depende
 
 ## How I Built It
 
-1. **Discovering the live database without hardcoding:** Just like a builder walks into any storage room checking what tools are actually there, the discovery workflow takes a `dataset_id` (such as `nova_retail`) and reads the live structure directly from BigQuery's `INFORMATION_SCHEMA`. That confirmed all `9` Nova Retail operational tables and `92` columns matched Project 0—and caught that the standalone `ground_truth_metrics` table also needed its live structure formally recorded.
+1. **Discovering the live database without hardcoding:** Rather than assuming fixed tables, the discovery workflow takes a `dataset_id` (such as `nova_retail`) and reads the live structure directly from BigQuery's `INFORMATION_SCHEMA`. That confirmed all `9` Nova Retail operational tables and `92` columns matched Project 0—and caught that the standalone `ground_truth_metrics` table also needed its live structure formally recorded.
 2. **Assigning plain-English business meaning ("Features"):** Using approved enterprise documentation (without inventing meanings), I designed a **Feature Inventory** (Markdown + JSON) that assigns every relevant column a clear business meaning and role—identifier, measure, dimension, time field, or status—and classifies relevance (`primary`, `supporting`, `contextual`, or `non-relevant`) for each requirement.
 3. **Mapping and verifying table joins ("Join Map"):** Because real business questions span multiple tables, Project 2 maps parent-to-child relationships, verifies them against live BigQuery metadata, and keeps separate join paths distinct so unrelated questions never mix.
 4. **Auditing live data quality honestly:** Before recommending data for analysis, live BigQuery records were checked against business rules. That surfaced real-world nuances—such as region names stored in title case (`"North"`) rather than all-caps (`"NORTH"`), and `31` missing actual delivery dates representing valid in-transit or late vendor deliveries rather than corrupt rows.
-5. **Packaging a reusable blueprint + instance:** Consolidated everything into a universal, industry-independent **Dataset Blueprint** and a populated **Instance** covering the 10 frozen test questions from Project 1.
+5. **Packaging a reusable blueprint + initial instance:** Consolidated everything into a universal, industry-independent **Dataset Blueprint** and an initial populated **Instance** built from the 10 frozen Nova Retail test questions from Project 1.
 
 ## Important Decisions and Challenges
 
 - **Refusing to fake missing links:** When Test Question 6 asked about South-region vendor/purchase-order performance—where no direct region field existed on the relevant vendor/PO tables—I refused to invent an artificial link. It was carried forward honestly as an unresolved scope gap.
-- **Separating universal logic from case-specific data:** Keeping the discovery specification separate from the 10-question Nova Retail instance ensured the same process could inspect Sidra Bank and Sidra Packaging later without modifying core logic.
+- **Separating universal logic from the initial example:** Keeping the reusable discovery specification separate from the initial 10-question Nova Retail test instance ensured the architecture could be reused across the other enterprise datasets (**Sidra Bank** and **Sidra Packaging Industries**) without modifying core logic.
 
 ## What the Project Achieved
 
